@@ -10,6 +10,15 @@
   "monorepo": true,
   "root": "apps/swift-track",
   "projects": {
+    "adapters/cms-adapter": {
+      "type": "application",
+      "root": "apps/adapters/cms-adapter",
+      "entryFile": "main",
+      "sourceRoot": "apps/adapters/cms-adapter/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/adapters/cms-adapter/tsconfig.app.json"
+      }
+    },
     "api-gateway": {
       "type": "application",
       "root": "apps/api-gateway",
