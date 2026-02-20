@@ -1,8 +1,32 @@
 {
   "$schema": "https://json.schemastore.org/nest-cli",
   "collection": "@nestjs/schematics",
-  "sourceRoot": "src",
+  "sourceRoot": "apps/swift-track/src",
   "compilerOptions": {
-    "deleteOutDir": true
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/swift-track/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/swift-track",
+  "projects": {
+    "order-service": {
+      "type": "application",
+      "root": "apps/order-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/order-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/order-service/tsconfig.app.json"
+      }
+    },
+    "swift-track": {
+      "type": "application",
+      "root": "apps/swift-track",
+      "entryFile": "main",
+      "sourceRoot": "apps/swift-track/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/swift-track/tsconfig.app.json"
+      }
+    }
   }
 }
