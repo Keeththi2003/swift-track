@@ -64,6 +64,15 @@
         "tsConfigPath": "apps/order-service/tsconfig.app.json"
       }
     },
+    "saga-orchestrator": {
+      "type": "application",
+      "root": "apps/saga-orchestrator",
+      "entryFile": "main",
+      "sourceRoot": "apps/saga-orchestrator/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/saga-orchestrator/tsconfig.app.json"
+      }
+    },
     "swift-track": {
       "type": "application",
       "root": "apps/swift-track",
