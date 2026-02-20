@@ -46,6 +46,15 @@
         "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
       }
     },
+    "mocks/cms-mock": {
+      "type": "application",
+      "root": "apps/mocks/cms-mock",
+      "entryFile": "main",
+      "sourceRoot": "apps/mocks/cms-mock/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/mocks/cms-mock/tsconfig.app.json"
+      }
+    },
     "notification-service": {
       "type": "application",
       "root": "apps/notification-service",
