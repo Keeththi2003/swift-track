@@ -28,6 +28,15 @@
         "tsConfigPath": "apps/adapters/ros-adapter/tsconfig.app.json"
       }
     },
+    "adapters/wms-adapter": {
+      "type": "application",
+      "root": "apps/adapters/wms-adapter",
+      "entryFile": "main",
+      "sourceRoot": "apps/adapters/wms-adapter/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/adapters/wms-adapter/tsconfig.app.json"
+      }
+    },
     "api-gateway": {
       "type": "application",
       "root": "apps/api-gateway",
