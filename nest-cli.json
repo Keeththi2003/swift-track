@@ -19,6 +19,15 @@
         "tsConfigPath": "apps/adapters/cms-adapter/tsconfig.app.json"
       }
     },
+    "adapters/ros-adapter": {
+      "type": "application",
+      "root": "apps/adapters/ros-adapter",
+      "entryFile": "main",
+      "sourceRoot": "apps/adapters/ros-adapter/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/adapters/ros-adapter/tsconfig.app.json"
+      }
+    },
     "api-gateway": {
       "type": "application",
       "root": "apps/api-gateway",
