@@ -64,6 +64,15 @@
         "tsConfigPath": "apps/mocks/ros-mock/tsconfig.app.json"
       }
     },
+    "mocks/wms-mock": {
+      "type": "application",
+      "root": "apps/mocks/wms-mock",
+      "entryFile": "main",
+      "sourceRoot": "apps/mocks/wms-mock/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/mocks/wms-mock/tsconfig.app.json"
+      }
+    },
     "notification-service": {
       "type": "application",
       "root": "apps/notification-service",
