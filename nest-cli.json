@@ -55,6 +55,15 @@
         "tsConfigPath": "apps/mocks/cms-mock/tsconfig.app.json"
       }
     },
+    "mocks/ros-mock": {
+      "type": "application",
+      "root": "apps/mocks/ros-mock",
+      "entryFile": "main",
+      "sourceRoot": "apps/mocks/ros-mock/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/mocks/ros-mock/tsconfig.app.json"
+      }
+    },
     "notification-service": {
       "type": "application",
       "root": "apps/notification-service",
