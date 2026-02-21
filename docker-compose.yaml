@@ -158,6 +158,17 @@ services:
       - /app/node_modules
     command: npm run start:dev -- wms-mock
 
+  frontend:
+   build: ./frontend/swift-track
+   container_name: frontend
+   ports:
+     - "5173:5173"
+   volumes:
+     - ./frontend/swift-track:/app
+     - /app/node_modules
+   depends_on:
+     - api-gateway
+
 volumes:
   postgres_data:
   kafka_data:
