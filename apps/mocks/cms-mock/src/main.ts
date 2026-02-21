@@ -1,8 +1,8 @@
 import { NestFactory } from '@nestjs/core';
-import { Mocks/cmsMockModule } from './mocks/cms-mock.module';
+import { CmsMockModule } from './cms-mock.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(Mocks/cmsMockModule);
+  const app = await NestFactory.create(CmsMockModule);
   await app.listen(process.env.port ?? 3000);
 }
 bootstrap();

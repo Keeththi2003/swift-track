@@ -1,14 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
-import { Adapters/wmsAdapterModule } from './../src/adapters/wms-adapter.module';
+import request from 'supertest';
+import { WmsAdapterModule } from '../src/wms-adapter.module';
 
-describe('Adapters/wmsAdapterController (e2e)', () => {
+
+describe('WmsAdapterController (e2e)', () => {
   let app: INestApplication;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [Adapters/wmsAdapterModule],
+      imports: [WmsAdapterModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();

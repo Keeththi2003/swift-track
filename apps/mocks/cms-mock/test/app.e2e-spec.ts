@@ -1,14 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
-import { Mocks/cmsMockModule } from './../src/mocks/cms-mock.module';
+import request from 'supertest';
+import { CmsMockModule } from './../src/cms-mock.module';
 
-describe('Mocks/cmsMockController (e2e)', () => {
+describe('CmsMockController (e2e)', () => {
   let app: INestApplication;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [Mocks/cmsMockModule],
+      imports: [CmsMockModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();

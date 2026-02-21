@@ -1,0 +1,174 @@
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: swiftlogistics
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    ports:
+      - "9092:9092"
+    depends_on:
+      - zookeeper
+    volumes:
+      - kafka_data:/bitnami/kafka
+
+
+  api-gateway:
+    build:
+      context: .
+    container_name: api-gateway
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- api-gateway
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - kafka
+
+  order-service:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- order-service
+    depends_on:
+      - postgres
+      - kafka
+
+
+  saga-orchestrator:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- saga-orchestrator
+    depends_on:
+      - kafka
+
+
+  tracking-service:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- tracking-service
+    depends_on:
+      - kafka
+
+  notification-service:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- notification-service
+    depends_on:
+      - kafka
+
+  cms-adapter:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- cms-adapter
+    depends_on:
+      - kafka
+
+  ros-adapter:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- ros-adapter
+    depends_on:
+      - kafka
+
+  wms-adapter:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- wms-adapter
+    depends_on:
+      - kafka
+
+  cms-mock:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- cms-mock
+
+  ros-mock:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- ros-mock
+
+  wms-mock:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- wms-mock
+
+  frontend:
+   build: ./frontend/swift-track
+   container_name: frontend
+   ports:
+     - "5173:5173"
+   volumes:
+     - ./frontend/swift-track:/app
+     - /app/node_modules
+   depends_on:
+     - api-gateway
+
+volumes:
+  postgres_data:
+  kafka_data:
