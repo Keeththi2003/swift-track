@@ -1,4 +1,17 @@
+
 services:
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: swiftlogistics
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
   zookeeper:
     image: confluentinc/cp-zookeeper:7.6.1
@@ -10,97 +23,131 @@ services:
 
   kafka:
     image: confluentinc/cp-kafka:7.6.1
-    container_name: kafka
-    depends_on:
-      - zookeeper
-    ports:
-      - "9092:9092"
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-
-  postgres:
-    image: postgres:15
-    container_name: postgres
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: swiftlogistics
     ports:
-      - "5432:5432"
+      - "9092:9092"
+    depends_on:
+      - zookeeper
+    volumes:
+      - kafka_data:/bitnami/kafka
+
 
   api-gateway:
-    build: .
-    command: node dist/apps/api-gateway/main.js
+    build:
+      context: .
+    container_name: api-gateway
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- api-gateway
     ports:
       - "3000:3000"
     depends_on:
-      - kafka
       - postgres
+      - kafka
 
   order-service:
-    build: .
-    command: node dist/apps/order-service/main.js
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- order-service
     depends_on:
-      - kafka
       - postgres
+      - kafka
+
 
   saga-orchestrator:
-    build: .
-    command: node dist/apps/saga-orchestrator/main.js
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- saga-orchestrator
     depends_on:
       - kafka
-      - postgres
+
 
   tracking-service:
-    build: .
-    command: node dist/apps/tracking-service/main.js
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- tracking-service
     depends_on:
       - kafka
-      - postgres
 
   notification-service:
-    build: .
-    command: node dist/apps/notification-service/main.js
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- notification-service
     depends_on:
       - kafka
-      - postgres
 
   cms-adapter:
-    build: .
-    command: node dist/apps/adapters/cms-adapter/main.js
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- cms-adapter
     depends_on:
       - kafka
 
   ros-adapter:
-    build: .
-    command: node dist/apps/adapters/ros-adapter/main.js
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- ros-adapter
     depends_on:
       - kafka
 
   wms-adapter:
-    build: .
-    command: node dist/apps/adapters/wms-adapter/main.js
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- wms-adapter
     depends_on:
       - kafka
 
   cms-mock:
-    build: .
-    command: node dist/apps/mocks/cms-mock/main.js
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- cms-mock
 
   ros-mock:
-    build: .
-    command: node dist/apps/mocks/ros-mock/main.js
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- ros-mock
 
   wms-mock:
-    build: .
-    command: node dist/apps/mocks/wms-mock/main.js
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npm run start:dev -- wms-mock
 
-  # frontend:
-  #   build: ./frontend/client-portal
-  #   ports:
-  #     - "5173:5173"
-  #   depends_on:
-  #     - api-gateway
+volumes:
+  postgres_data:
+  kafka_data:
