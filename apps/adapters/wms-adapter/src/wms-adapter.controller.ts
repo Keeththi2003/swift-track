@@ -1,12 +1,12 @@
 import { Controller, Get } from '@nestjs/common';
-import { Adapters/wmsAdapterService } from './adapters/wms-adapter.service';
+import { WmsAdapterService } from './wms-adapter.service';
 
 @Controller()
-export class Adapters/wmsAdapterController {
-  constructor(private readonly adapters/wmsAdapterService: Adapters/wmsAdapterService) {}
+export class WmsAdapterController {
+  constructor(private readonly wmsAdapterService: WmsAdapterService) {}
 
   @Get()
   getHello(): string {
-    return this.adapters/wmsAdapterService.getHello();
+    return this.wmsAdapterService.getHello();
   }
 }

@@ -1,8 +1,8 @@
 import { NestFactory } from '@nestjs/core';
-import { Adapters/wmsAdapterModule } from './adapters/wms-adapter.module';
+import { WmsAdapterModule } from './wms-adapter.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(Adapters/wmsAdapterModule);
+  const app = await NestFactory.create(WmsAdapterModule);
   await app.listen(process.env.port ?? 3000);
 }
 bootstrap();

@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { Adapters/wmsAdapterController } from './adapters/wms-adapter.controller';
-import { Adapters/wmsAdapterService } from './adapters/wms-adapter.service';
+import { WmsAdapterController } from './wms-adapter.controller';
+import { WmsAdapterService } from './wms-adapter.service';
 
 @Module({
   imports: [],
-  controllers: [Adapters/wmsAdapterController],
-  providers: [Adapters/wmsAdapterService],
+  controllers: [WmsAdapterController],
+  providers: [WmsAdapterService],
 })
-export class Adapters/wmsAdapterModule {}
+export class WmsAdapterModule {}

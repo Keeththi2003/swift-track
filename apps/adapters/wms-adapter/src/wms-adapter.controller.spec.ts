@@ -1,22 +1,22 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { Adapters/wmsAdapterController } from './adapters/wms-adapter.controller';
-import { Adapters/wmsAdapterService } from './adapters/wms-adapter.service';
+import { WmsAdapterController } from './wms-adapter.controller';
+import { WmsAdapterService } from './wms-adapter.service' ;
 
-describe('Adapters/wmsAdapterController', () => {
-  let adapters/wmsAdapterController: Adapters/wmsAdapterController;
+describe('WmsAdapterController', () => {
+  let wmsAdapterController: WmsAdapterController;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
-      controllers: [Adapters/wmsAdapterController],
-      providers: [Adapters/wmsAdapterService],
+      controllers: [WmsAdapterController],
+      providers: [WmsAdapterService],
     }).compile();
 
-    adapters/wmsAdapterController = app.get<Adapters/wmsAdapterController>(Adapters/wmsAdapterController);
+    wmsAdapterController = app.get<WmsAdapterController>(WmsAdapterController);
   });
 
   describe('root', () => {
     it('should return "Hello World!"', () => {
-      expect(adapters/wmsAdapterController.getHello()).toBe('Hello World!');
+      expect(wmsAdapterController.getHello()).toBe('Hello World!');
     });
   });
 });
