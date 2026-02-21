@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { api } from "./services/api";
 
 function App() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
-    axios.get("http://localhost:3000")
+    api.get("/")
       .then(res => setMessage(res.data))
       .catch(err => {
         setError(err.message);
@@ -17,8 +17,7 @@ function App() {
   return (
     <div>
       <h1>Swift Logistics Portal</h1>
-      {message &&
-        <p>API Response: {message}</p>}
+      {message && <p>API Response: {message}</p>}
       {error && <p>Error: {error}</p>}
     </div>
   );
