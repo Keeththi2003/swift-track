@@ -1,22 +1,23 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { Adapters/cmsAdapterController } from './adapters/cms-adapter.controller';
-import { Adapters/cmsAdapterService } from './adapters/cms-adapter.service';
+import { CmsAdapterController } from './cms-adapter.controller';
+import { CmsAdapterService } from './cms-adapter.service' ;
 
-describe('Adapters/cmsAdapterController', () => {
-  let adapters/cmsAdapterController: Adapters/cmsAdapterController;
+
+describe('CmsAdapterController', () => {
+  let cmsAdapterController: CmsAdapterController;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
-      controllers: [Adapters/cmsAdapterController],
-      providers: [Adapters/cmsAdapterService],
+      controllers: [CmsAdapterController],
+      providers: [CmsAdapterService],
     }).compile();
 
-    adapters/cmsAdapterController = app.get<Adapters/cmsAdapterController>(Adapters/cmsAdapterController);
+    cmsAdapterController = app.get<CmsAdapterController>(CmsAdapterController);
   });
 
   describe('root', () => {
     it('should return "Hello World!"', () => {
-      expect(adapters/cmsAdapterController.getHello()).toBe('Hello World!');
+      expect(cmsAdapterController.getHello()).toBe('Hello World!');
     });
   });
 });

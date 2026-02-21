@@ -1,12 +1,12 @@
 import { Controller, Get } from '@nestjs/common';
-import { Adapters/cmsAdapterService } from './adapters/cms-adapter.service';
+import { CmsAdapterService } from './cms-adapter.service';
 
 @Controller()
-export class Adapters/cmsAdapterController {
-  constructor(private readonly adapters/cmsAdapterService: Adapters/cmsAdapterService) {}
+export class CmsAdapterController {
+  constructor(private readonly cmsAdapterService: CmsAdapterService) {}
 
   @Get()
   getHello(): string {
-    return this.adapters/cmsAdapterService.getHello();
+    return this.cmsAdapterService.getHello();
   }
 }

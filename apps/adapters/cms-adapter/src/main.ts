@@ -1,8 +1,8 @@
 import { NestFactory } from '@nestjs/core';
-import { Adapters/cmsAdapterModule } from './adapters/cms-adapter.module';
+import { CmsAdapterModule } from './cms-adapter.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(Adapters/cmsAdapterModule);
+  const app = await NestFactory.create(CmsAdapterModule);
   await app.listen(process.env.port ?? 3000);
 }
 bootstrap();

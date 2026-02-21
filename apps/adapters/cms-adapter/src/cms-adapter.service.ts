@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
-export class Adapters/cmsAdapterService {
+export class CmsAdapterService {
   getHello(): string {
     return 'Hello World!';
   }

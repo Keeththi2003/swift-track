@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { Adapters/cmsAdapterController } from './adapters/cms-adapter.controller';
-import { Adapters/cmsAdapterService } from './adapters/cms-adapter.service';
+import { CmsAdapterController } from './cms-adapter.controller';
+import { CmsAdapterService } from './cms-adapter.service';
 
 @Module({
   imports: [],
-  controllers: [Adapters/cmsAdapterController],
-  providers: [Adapters/cmsAdapterService],
+  controllers: [CmsAdapterController],
+  providers: [CmsAdapterService],
 })
-export class Adapters/cmsAdapterModule {}
+export class CmsAdapterModule {}
