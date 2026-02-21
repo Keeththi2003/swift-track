@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { Mocks/wmsMockController } from './mocks/wms-mock.controller';
-import { Mocks/wmsMockService } from './mocks/wms-mock.service';
+import { WmsMockController } from './wms-mock.controller';
+import { WmsMockService } from './wms-mock.service';
 
 @Module({
   imports: [],
-  controllers: [Mocks/wmsMockController],
-  providers: [Mocks/wmsMockService],
+  controllers: [WmsMockController],
+  providers: [WmsMockService],
 })
-export class Mocks/wmsMockModule {}
+export class WmsMockModule {}

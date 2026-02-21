@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
-export class Mocks/wmsMockService {
+export class WmsMockService {
   getHello(): string {
     return 'Hello World!';
   }

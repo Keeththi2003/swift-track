@@ -1,12 +1,12 @@
 import { Controller, Get } from '@nestjs/common';
-import { Mocks/wmsMockService } from './mocks/wms-mock.service';
+import {WmsMockService } from './wms-mock.service';
 
 @Controller()
-export class Mocks/wmsMockController {
-  constructor(private readonly mocks/wmsMockService: Mocks/wmsMockService) {}
+export class WmsMockController {
+  constructor(private readonly wmsMockService: WmsMockService) {}
 
   @Get()
   getHello(): string {
-    return this.mocks/wmsMockService.getHello();
+    return this.wmsMockService.getHello();
   }
 }

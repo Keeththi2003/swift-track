@@ -1,22 +1,23 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { Mocks/wmsMockController } from './mocks/wms-mock.controller';
-import { Mocks/wmsMockService } from './mocks/wms-mock.service';
+import { WmsMockController } from './wms-mock.controller';
+import { WmsMockService } from './wms-mock.service' ;
 
-describe('Mocks/wmsMockController', () => {
-  let mocks/wmsMockController: Mocks/wmsMockController;
+
+describe('WmsMockController', () => {
+  let wmsMockController: WmsMockController;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
-      controllers: [Mocks/wmsMockController],
-      providers: [Mocks/wmsMockService],
+      controllers: [WmsMockController],
+      providers: [WmsMockService],
     }).compile();
 
-    mocks/wmsMockController = app.get<Mocks/wmsMockController>(Mocks/wmsMockController);
+    wmsMockController = app.get<WmsMockController>(WmsMockController);
   });
 
   describe('root', () => {
     it('should return "Hello World!"', () => {
-      expect(mocks/wmsMockController.getHello()).toBe('Hello World!');
+      expect(wmsMockController.getHello()).toBe('Hello World!');
     });
   });
 });
