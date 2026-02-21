@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { Adapters/rosAdapterController } from './adapters/ros-adapter.controller';
-import { Adapters/rosAdapterService } from './adapters/ros-adapter.service';
+import { RosAdapterController } from './ros-adapter.controller';
+import { RosAdapterService } from './ros-adapter.service';
 
 @Module({
   imports: [],
-  controllers: [Adapters/rosAdapterController],
-  providers: [Adapters/rosAdapterService],
+  controllers: [RosAdapterController],
+  providers: [RosAdapterService],
 })
-export class Adapters/rosAdapterModule {}
+export class RosAdapterModule {}

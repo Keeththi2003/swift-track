@@ -1,22 +1,22 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { Adapters/rosAdapterController } from './adapters/ros-adapter.controller';
-import { Adapters/rosAdapterService } from './adapters/ros-adapter.service';
+import { RosAdapterController } from './ros-adapter.controller';
+import { RosAdapterService } from './ros-adapter.service' ;
 
-describe('Adapters/rosAdapterController', () => {
-  let adapters/rosAdapterController: Adapters/rosAdapterController;
-
+describe('RosAdapterController', () => {
+  let rosAdapterController: RosAdapterController;
+  
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
-      controllers: [Adapters/rosAdapterController],
-      providers: [Adapters/rosAdapterService],
+      controllers: [RosAdapterController],
+      providers: [RosAdapterService],
     }).compile();
 
-    adapters/rosAdapterController = app.get<Adapters/rosAdapterController>(Adapters/rosAdapterController);
+    rosAdapterController = app.get<RosAdapterController>(RosAdapterController);
   });
 
   describe('root', () => {
     it('should return "Hello World!"', () => {
-      expect(adapters/rosAdapterController.getHello()).toBe('Hello World!');
+      expect(rosAdapterController.getHello()).toBe('Hello World!');
     });
   });
 });

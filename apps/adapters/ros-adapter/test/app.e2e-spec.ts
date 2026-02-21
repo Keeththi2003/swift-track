@@ -1,14 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
-import { Adapters/rosAdapterModule } from './../src/adapters/ros-adapter.module';
+import request from 'supertest';
+import {RosAdapterModule } from './../src/ros-adapter.module';
 
-describe('Adapters/rosAdapterController (e2e)', () => {
+describe('RosAdapterController (e2e)', () => {
   let app: INestApplication;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [Adapters/rosAdapterModule],
+      imports: [RosAdapterModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();
