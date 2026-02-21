@@ -1,98 +1,435 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+# Swift Logistics Platform
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Event-Driven Microservices Architecture
 
-## Description
+A distributed, event-driven logistics management platform built using:
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+**NestJS · Apache Kafka · PostgreSQL · Docker · React (Vite)**
 
-## Project setup
+This project demonstrates:
 
-```bash
-$ npm install
+* Microservices Architecture
+* Event-Driven Communication
+* Saga Pattern (Distributed Transactions)
+* API Gateway Pattern
+* Containerized Infrastructure
+
+---
+
+# Group Details
+
+| Name                        | Index Number        |
+| --------------------------- | ------------------- |
+| K.Keeththigan               | 23000937            |
+| Member 2 Name               | [Index Number]      |
+| Member 3 Name               | [Index Number]      |
+| Member 4 Name               | [Index Number]      |
+
+
+---
+
+# 1. Architectural Style
+
+## 1.1 Microservices Architecture
+
+Each domain capability is implemented as an independent service.
+
+* Independent deployment
+* Service-level scalability
+* Database per service
+* Technology isolation
+
+---
+
+## 1.2 Event-Driven Architecture (EDA)
+
+Services communicate asynchronously using Apache Kafka.
+
+Instead of synchronous service-to-service HTTP calls:
+
+```
+Service A → HTTP → Service B
 ```
 
-## Compile and run the project
+We use:
 
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+```
+Service A → Publish Event → Kafka → Service B consumes event
 ```
 
-## Run tests
+### Benefits
 
-```bash
-# unit tests
-$ npm run test
+* Loose coupling
+* High scalability
+* Asynchronous processing
+* Fault tolerance
+* Back-pressure handling
+* Improved system resilience
 
-# e2e tests
-$ npm run test:e2e
+---
 
-# test coverage
-$ npm run test:cov
+## 1.3 Saga Pattern (Distributed Transactions)
+
+In distributed systems, ACID transactions cannot span multiple services.
+
+The Saga Pattern ensures consistency using event-based coordination.
+
+### Example Flow
+
+1. Order Created
+2. Saga Orchestrator triggers external systems
+3. If failure occurs → Compensation event triggered
+4. System rolls back safely
+
+This guarantees:
+
+* Data consistency
+* Controlled failure recovery
+* Reliable distributed transaction management
+
+---
+
+## 1.4 API Gateway Pattern
+
+All client traffic enters through a centralized API Gateway.
+
+Responsibilities:
+
+* Request routing
+* Input validation
+* Authentication (extendable)
+* Logging and monitoring
+* Event publishing to Kafka
+
+---
+
+# 2. High-Level System Architecture
+
+```
+                 ┌──────────────────┐
+                 │    Frontend      │
+                 │   React + Vite   │
+                 └────────┬─────────┘
+                          │ HTTP
+                          ▼
+                 ┌──────────────────┐
+                 │   API Gateway    │
+                 └────────┬─────────┘
+                          │ Publishes Events
+                          ▼
+                   ┌──────────────┐
+                   │    Kafka     │
+                   │ Event Broker │
+                   └──────┬───────┘
+                          │
+        ┌─────────────────┼─────────────────┐
+        ▼                 ▼                 ▼
+┌────────────┐   ┌──────────────┐   ┌────────────┐
+│ Order Svc  │   │  Tracking    │   │ Notification│
+└────────────┘   └──────────────┘   └────────────┘
+        │
+        ▼
+┌────────────────┐
+│ Saga Orchestr. │
+└────────────────┘
+        │
+        ▼
+┌──────────────────────────┐
+│ CMS / ROS / WMS Adapters │
+└──────────────────────────┘
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+# 3. Domain Breakdown
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+| Service              | Responsibility                       |
+| -------------------- | ------------------------------------ |
+| API Gateway          | Entry point and routing              |
+| Order Service        | Order lifecycle management           |
+| Saga Orchestrator    | Distributed transaction coordination |
+| Tracking Service     | Shipment tracking                    |
+| Notification Service | Alerts and notifications             |
+| Adapters             | External system communication        |
+| Mocks                | Simulated external services          |
+
+---
+
+# 4. Infrastructure Architecture
+
+## Apache Kafka
+
+* Event streaming backbone
+* Decouples services
+* Enables asynchronous communication
+* Supports horizontal scaling
+
+## PostgreSQL
+
+* Persistent storage
+* Transactional data management
+* Service-specific data ownership
+* Ensures data isolation
+
+## Docker
+
+* Containerized deployment
+* Environment isolation
+* Reproducible builds
+* Simplified orchestration using Docker Compose
+
+---
+
+# 5. Communication Flow (Order Creation Example)
+
+1. Client sends HTTP request to API Gateway
+2. API Gateway publishes `order.created` event
+3. Order Service consumes and processes event
+4. Saga Orchestrator coordinates external interactions
+5. Adapters communicate with mock CMS/ROS/WMS
+6. Tracking Service updates shipment status
+7. Notification Service sends user alerts
+
+The entire process is asynchronous and event-driven.
+
+---
+
+# 6. Scalability Strategy
+
+## Horizontal Scaling
+
+Multiple replicas can be deployed for:
+
+* Order Service
+* Tracking Service
+* Notification Service
+
+Kafka distributes workload across consumer groups.
+
+---
+
+## High Volume Handling
+
+When traffic spikes:
+
+* Kafka buffers incoming messages
+* Consumers scale horizontally
+* Services process independently
+* No tight service coupling
+
+---
+
+## Fault Tolerance
+
+If one service fails:
+
+* Other services remain operational
+* Kafka retains unprocessed messages
+* Failed service resumes processing after recovery
+
+This ensures high availability and resilience.
+
+---
+
+# 7. Project Setup & Development Workflow
+
+## Prerequisites
+
+Install:
+
+* Docker (v24+ recommended)
+* Docker Compose
+* Node.js (v20+)
+* npm (v9+)
+
+---
+
+## Clone Repository
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+git clone https://github.com/your-username/swift-logistics.git
+cd swift-logistics
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
+## Backend Setup
 
-Check out a few resources that may come in handy when working with NestJS:
+The backend is fully containerized.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## Build and Start All Services
 
-## Support
+```bash
+docker compose up --build
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+This starts:
 
-## Stay in touch
+* API Gateway (port 3000)
+* Order Service
+* Tracking Service
+* Notification Service
+* Saga Orchestrator
+* CMS / ROS / WMS Adapters
+* Mock Services
+* Kafka
+* Zookeeper
+* PostgreSQL
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+---
 
-## License
+## Stop All Services
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+```bash
+docker compose down
+```
+
+---
+
+## Reset Database (Remove Volumes)
+
+```bash
+docker compose down -v
+```
+
+Use this when a clean database state is required.
+
+---
+
+## Verify Running Services
+
+```bash
+docker ps
+```
+
+Test API Gateway:
+
+```bash
+curl http://localhost:3000
+```
+
+You should receive a response from the gateway.
+
+---
+
+## Frontend Setup (React + Vite)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend URL:
+
+```
+http://localhost:5173
+```
+
+Backend API Gateway:
+
+```
+http://localhost:3000
+```
+
+---
+
+## When Rebuild Is Required
+
+Rebuild only if:
+
+* `package.json` changes
+* New dependency is added
+* Dockerfile is modified
+
+```bash
+docker compose up --build
+```
+
+---
+
+## Adding a New Microservice
+
+1. Generate a NestJS application:
+
+```bash
+nest generate app new-service
+```
+
+2. Register service in `nest-cli.json`
+3. Add service to `docker-compose.yaml`
+4. Configure Kafka topics
+5. Define service-specific database schema
+
+---
+
+## Database Access (PostgreSQL)
+
+Connection Details:
+
+```
+Host: localhost
+Port: 5432
+User: postgres
+Password: postgres
+Database: swiftlogistics
+```
+
+Test connection:
+
+```bash
+psql -h localhost -U postgres
+```
+
+---
+
+## Kafka Access
+
+Kafka runs at:
+
+```
+localhost:9092
+```
+
+Access Kafka container:
+
+```bash
+docker exec -it kafka bash
+```
+
+---
+
+## Logs and Debugging
+
+View logs of a specific service:
+
+```bash
+docker logs swift-track-api-gateway-1
+```
+
+Follow logs live:
+
+```bash
+docker logs -f swift-track-order-service-1
+```
+
+---
+
+## Clean System Restart
+
+To completely reset and rebuild the system:
+
+```bash
+docker compose down -v
+docker compose up --build
+```
+
+This will:
+
+* Remove containers
+* Clear volumes
+* Rebuild images
+* Start services fresh
+
+---
