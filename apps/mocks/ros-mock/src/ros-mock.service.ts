@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
-export class Mocks/rosMockService {
+export class RosMockService {
   getHello(): string {
     return 'Hello World!';
   }

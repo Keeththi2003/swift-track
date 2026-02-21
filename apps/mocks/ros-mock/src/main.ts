@@ -1,8 +1,8 @@
 import { NestFactory } from '@nestjs/core';
-import { Mocks/rosMockModule } from './mocks/ros-mock.module';
+import { RosMockModule } from './ros-mock.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(Mocks/rosMockModule);
+  const app = await NestFactory.create(RosMockModule);
   await app.listen(process.env.port ?? 3000);
 }
 bootstrap();

@@ -1,12 +1,12 @@
 import { Controller, Get } from '@nestjs/common';
-import { Mocks/rosMockService } from './mocks/ros-mock.service';
+import { RosMockService } from './ros-mock.service';
 
 @Controller()
-export class Mocks/rosMockController {
-  constructor(private readonly mocks/rosMockService: Mocks/rosMockService) {}
+export class RosMockController {
+  constructor(private readonly rosMockService: RosMockService) {}
 
   @Get()
   getHello(): string {
-    return this.mocks/rosMockService.getHello();
+    return this.rosMockService.getHello();
   }
 }

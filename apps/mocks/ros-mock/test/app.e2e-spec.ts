@@ -1,14 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
-import { Mocks/rosMockModule } from './../src/mocks/ros-mock.module';
+import request from 'supertest';
+import { RosMockModule } from './../src/ros-mock.module';
 
-describe('Mocks/rosMockController (e2e)', () => {
+describe('RosMockController (e2e)', () => {
   let app: INestApplication;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [Mocks/rosMockModule],
+      imports: [RosMockModule],
     }).compile();
 
     app = moduleFixture.createNestApplication();

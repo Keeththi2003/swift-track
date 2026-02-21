@@ -1,22 +1,23 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { Mocks/rosMockController } from './mocks/ros-mock.controller';
-import { Mocks/rosMockService } from './mocks/ros-mock.service';
+import { RosMockController } from './ros-mock.controller';
+import { RosMockService } from './ros-mock.service' ;
 
-describe('Mocks/rosMockController', () => {
-  let mocks/rosMockController: Mocks/rosMockController;
+
+describe('RosMockController', () => {
+  let rosMockController: RosMockController;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
-      controllers: [Mocks/rosMockController],
-      providers: [Mocks/rosMockService],
+      controllers: [RosMockController],
+      providers: [RosMockService],
     }).compile();
 
-    mocks/rosMockController = app.get<Mocks/rosMockController>(Mocks/rosMockController);
+    rosMockController = app.get<RosMockController>(RosMockController);
   });
 
   describe('root', () => {
     it('should return "Hello World!"', () => {
-      expect(mocks/rosMockController.getHello()).toBe('Hello World!');
+      expect(rosMockController.getHello()).toBe('Hello World!');
     });
   });
 });
