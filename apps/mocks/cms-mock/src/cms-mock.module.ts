@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { Mocks/cmsMockController } from './mocks/cms-mock.controller';
-import { Mocks/cmsMockService } from './mocks/cms-mock.service';
+import { CmsMockController } from './cms-mock.controller';
+import { CmsMockService } from './cms-mock.service';
 
 @Module({
   imports: [],
-  controllers: [Mocks/cmsMockController],
-  providers: [Mocks/cmsMockService],
+  controllers: [CmsMockController],
+  providers: [CmsMockService],
 })
-export class Mocks/cmsMockModule {}
+export class CmsMockModule {}

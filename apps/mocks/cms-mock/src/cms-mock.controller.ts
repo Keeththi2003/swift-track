@@ -1,12 +1,12 @@
 import { Controller, Get } from '@nestjs/common';
-import { Mocks/cmsMockService } from './mocks/cms-mock.service';
+import { CmsMockService } from './cms-mock.service';
 
 @Controller()
-export class Mocks/cmsMockController {
-  constructor(private readonly mocks/cmsMockService: Mocks/cmsMockService) {}
+export class CmsMockController {
+  constructor(private readonly cmsMockService: CmsMockService) {}
 
   @Get()
   getHello(): string {
-    return this.mocks/cmsMockService.getHello();
+    return this.cmsMockService.getHello();
   }
 }

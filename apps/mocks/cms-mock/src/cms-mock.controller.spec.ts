@@ -1,22 +1,22 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { Mocks/cmsMockController } from './mocks/cms-mock.controller';
-import { Mocks/cmsMockService } from './mocks/cms-mock.service';
+import { CmsMockController } from './cms-mock.controller';
+import { CmsMockService } from './cms-mock.service';
 
-describe('Mocks/cmsMockController', () => {
-  let mocks/cmsMockController: Mocks/cmsMockController;
+describe('CmsMockController', () => {
+  let cmsMockController: CmsMockController;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
-      controllers: [Mocks/cmsMockController],
-      providers: [Mocks/cmsMockService],
+      controllers: [CmsMockController],
+      providers: [CmsMockService],
     }).compile();
 
-    mocks/cmsMockController = app.get<Mocks/cmsMockController>(Mocks/cmsMockController);
+    cmsMockController = app.get<CmsMockController>(CmsMockController);
   });
 
   describe('root', () => {
     it('should return "Hello World!"', () => {
-      expect(mocks/cmsMockController.getHello()).toBe('Hello World!');
+      expect(cmsMockController.getHello()).toBe('Hello World!');
     });
   });
 });
