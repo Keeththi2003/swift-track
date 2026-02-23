@@ -122,3 +122,68 @@
     @apply bg-background text-foreground;
     }
 }
+
+@layer components {
+  .glassmorphism {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .glassmorphism-dark {
+    @apply bg-slate-900/40 backdrop-blur-md border border-slate-700/50;
+  }
+
+  .card-gradient {
+    @apply bg-gradient-to-br from-slate-900/50 to-slate-800/50 backdrop-blur-sm border border-slate-700/50;
+  }
+
+  .shadow-premium {
+    @apply shadow-xl shadow-black/50;
+  }
+
+  .button-shimmer {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+
+  .button-shimmer::before {
+    content: '';
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-500;
+  }
+
+  .button-shimmer:hover::before {
+    @apply translate-x-full;
+  }
+
+  .input-glow {
+    @apply transition-all duration-200 focus:ring-2 focus:ring-offset-2;
+  }
+
+  .input-glow:focus {
+    @apply ring-indigo-500/50;
+  }
+
+  .badge-success {
+    @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+  }
+
+  .badge-warning {
+    @apply bg-amber-500/20 text-amber-400 border border-amber-500/30;
+  }
+
+  .badge-error {
+    @apply bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulse-subtle 2s ease-in-out infinite;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
