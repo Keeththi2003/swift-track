@@ -45,4 +45,7 @@ enum OrderStatus {
   CANCELLED
   FAILED
   COMPLETED
+
+  @@schema("order")
+
 }

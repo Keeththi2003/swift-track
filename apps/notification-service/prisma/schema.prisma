@@ -27,10 +27,15 @@ enum NotificationType {
   ORDER_CONFIRMED
   ORDER_FAILED
   SHIPMENT_UPDATE
+
+  @@schema("notification")
+
 }
 
 enum NotificationStatus {
   PENDING
   SENT
   FAILED
+
+  @@schema("notification")
 }
