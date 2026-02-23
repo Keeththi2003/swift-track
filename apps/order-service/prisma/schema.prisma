@@ -1,0 +1,51 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("ORDER_DATABASE_URL")
+  schemas  = ["order"]
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Order {
+  id            String      @id @default(uuid())
+  customerId    String
+  status        OrderStatus @default(PENDING)
+  totalAmount   Float
+  currency      String      @default("USD")
+  referenceCode String      @unique
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  items OrderItem[]
+
+  @@index([customerId])
+  @@map("orders")
+  @@schema("order")
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  productId String
+  quantity  Int
+  price     Float
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+  @@map("order_items")
+  @@schema("order")
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  FAILED
+  COMPLETED
+
+  @@schema("order")
+
+}

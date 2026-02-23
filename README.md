@@ -293,6 +293,15 @@ cd swift-logistics
 
 The backend is fully containerized.
 
+## Environment Configuration
+
+Create `.env` file in root:
+
+```
+cp .env.example .env
+```
+
+
 ## Build and Start All Services
 
 ```bash
@@ -415,6 +424,12 @@ Test connection:
 
 ```bash
 psql -h localhost -U postgres
+```
+### Database migration
+
+```
+cd apps/<service-name>
+npx prisma migrate dev --name <migation-name>
 ```
 
 ---

@@ -1,0 +1,55 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DRIVER_DATABASE_URL")
+  schemas  = ["driver"]
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Driver {
+  id            String      @id @default(uuid())
+  userId        String      @unique
+  vehicleNumber String
+  status        DriverStatus @default(AVAILABLE)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  assignments   Assignment[]
+
+  @@map("drivers")
+  @@schema("driver")
+}
+
+model Assignment {
+  id          String      @id @default(uuid())
+  orderId     String
+  driverId    String
+  status      AssignmentStatus @default(ASSIGNED)
+  assignedAt  DateTime    @default(now())
+  completedAt DateTime?
+
+  driver Driver @relation(fields: [driverId], references: [id])
+
+  @@index([driverId])
+  @@map("assignments")
+  @@schema("driver")
+}
+
+enum DriverStatus {
+  AVAILABLE
+  BUSY
+  OFFLINE
+
+  @@schema("driver")
+}
+
+enum AssignmentStatus {
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+
+  @@schema("driver")
+}
