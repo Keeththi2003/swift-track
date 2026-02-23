@@ -42,17 +42,34 @@ Each domain capability is implemented as an independent service.
 
 ---
 
-## 1.2 Event-Driven Architecture (EDA)
+## 1.2 Hybrid Communication Model (HTTP + Kafka)
 
-Services communicate asynchronously using Apache Kafka.
+The system uses a hybrid communication strategy:
 
-Instead of synchronous service-to-service HTTP calls:
+### Synchronous Communication (HTTP)
 
-```
-Service A → HTTP → Service B
-```
+Used for:
+- API Gateway → Order Service
+- API Gateway → Tracking Service
+- API Gateway → Auth Service
+- Order Service → Tracking Service (query operations)
 
-We use:
+This ensures:
+- Immediate response to clients
+- Real-time request handling
+- Clear request/response lifecycle
+
+### Asynchronous Communication (Kafka)
+
+Used for:
+- Order lifecycle events
+- Saga coordination
+- Notification triggers
+- External system integration
+
+
+Instead of direct service-to-service coupling, domain events are published to Kafka:
+
 
 ```
 Service A → Publish Event → Kafka → Service B consumes event
@@ -98,52 +115,60 @@ Responsibilities:
 
 * Request routing
 * Input validation
-* Authentication (extendable)
+* Authentication 
 * Logging and monitoring
 * Event publishing to Kafka
+* JWT validation
+* Authorization enforcement
 
 ---
 
 # 2. High-Level System Architecture
 
 ```
-                 ┌──────────────────┐
-                 │     Frontend     │
-                 │   React + Vite   │
-                 └────────┬─────────┘
-                          │ HTTP
-                          ▼
-                 ┌──────────────────┐
-                 │   API Gateway    │
-                 └────────┬─────────┘
-                          │ Publishes Events
-                          ▼
-                   ┌──────────────┐
-                   │    Kafka     │
-                   │ Event Broker │
-                   └──────┬───────┘
-                          │
-        ┌─────────────────┼───────────────────────────┐
-        ▼                 ▼                           ▼
-┌────────────┐   ┌──────────────┐            ┌───────────────┐
-│ Order Svc  │   │  Tracking    │            │ Notification  │
-└────────────┘   └──────────────┘            └───────────────┘
+                         ┌────────────────────────┐
+                         │        Frontend        │
+                         │     React + Vite       │
+                         └───────────┬────────────┘
+                                     │ HTTP
+                                     ▼
+                         ┌────────────────────────┐
+                         │      API Gateway       │
+                         │ (Routing + Auth + Log) │
+                         └───────────┬────────────┘
+                                     │
+             ┌───────────────────────┼───────────────────────┐
+             │                       │                       │
+             ▼                       ▼                       ▼
+     ┌─────────────-──┐      ┌───────────────┐      ┌────────────────┐
+     │  Order Service │      │ Tracking Svc  │      │ Auth Service   │
+     │  (Command Side)│      │ (Query Side)  │      │ (JWT Issuer)   │
+     └───────┬────────┘      └───────┬───────┘      └────────────────┘
+             │                       ▲
+             │ Publishes Events      │ HTTP (read only)
+             ▼                       │
+        ┌───────────────────────────────────┐
+        │              Kafka                │
+        │         Event Streaming Bus       │
+        └───────────────┬───────────────────┘
+                        │
+        ┌───────────────┼────────────────────────────┐
+        ▼               ▼                            ▼
+┌──────────-────┐ ┌───────────────┐          ┌────────────────┐
+│ Saga          │ │ Tracking Svc  │          │ Notification   │
+│ Orchestrator  │ │ (Consumes     │          │ Service        │
+│               │ │ order events) │          │ (Consumes)     │
+└───────┬───────┘ └───────────────┘          └────────────────┘
         │
         ▼
-┌────────────────────┐
-│ Saga Orchestrator  │
-└─────────┬──────────┘
-          │ Triggers External Events
+┌────────────────────────────────────────────┐
+│               Adapters                     │
+│   CMS Adapter  │  ROS Adapter │ WMS        │
+└─────────┬──────────────────────────────────┘
           ▼
-┌──────────────────────────────┐
-│   CMS / ROS / WMS Adapters   │
-└─────────┬────────────────────┘
-          │
-          ▼
-┌──────────────────────────────┐
-│   Mock External Systems      │
-│  CMS / ROS /WMS Services     │
-└──────────────────────────────┘
+┌────────────────────────────────────────────┐
+│           Mock External Systems            │
+└────────────────────────────────────────────┘
 ```
 
 
@@ -191,14 +216,17 @@ Responsibilities:
 # 5. Communication Flow (Order Creation Example)
 
 1. Client sends HTTP request to API Gateway
-2. API Gateway publishes `order.created` event
-3. Order Service consumes and processes event
-4. Saga Orchestrator coordinates external interactions
-5. Adapters communicate with mock CMS/ROS/WMS
-6. Tracking Service updates shipment status
-7. Notification Service sends user alerts
+2. API Gateway validates JWT via Auth Service
+3. API Gateway calls Order Service via HTTP
+4. Order Service stores order in database
+5. Order Service publishes `order.created` event to Kafka
+6. Saga Orchestrator consumes event and coordinates external systems
+7. Adapters communicate with CMS/ROS/WMS
+8. Tracking Service updates shipment status
+9. Notification Service sends user alerts
 
-The entire process is asynchronous and event-driven.
+The client interaction is synchronous,
+while internal processing is asynchronous.
 
 ---
 
