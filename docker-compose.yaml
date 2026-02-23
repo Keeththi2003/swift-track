@@ -36,6 +36,19 @@ services:
     volumes:
       - kafka_data:/bitnami/kafka
 
+  auth-service:
+    build:
+      context: .
+    container_name: auth-service
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- auth-service
+    depends_on:
+      - postgres
+      - kafka
+
 
   api-gateway:
     build:
