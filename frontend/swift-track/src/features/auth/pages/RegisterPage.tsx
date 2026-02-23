@@ -11,13 +11,20 @@ export default function RegisterPage() {
     password: "",
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+const [error, setError] = useState("");
+
+
+const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    await api.post("/auth/register", form);
-
-    alert("Registration successful. Please login.");
-  };
+    try {
+        await api.post("/auth/register", form);
+        alert("Registration successful. Please login.");
+    } catch (error) {
+        const message = error instanceof Error ? error.message : "Registration failed";
+        setError(message);
+    }
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-950">
@@ -26,6 +33,10 @@ export default function RegisterPage() {
           <h2 className="text-2xl font-bold text-slate-100 text-center">
             Create Account
           </h2>
+
+          {error && (
+            <p className="text-red-500 text-sm text-center">{error}</p>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <Input
