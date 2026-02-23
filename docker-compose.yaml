@@ -41,11 +41,15 @@ services:
     container_name: auth-service
     working_dir: /app
     environment:
-      - DATABASE_URL= postgresql://postgres:postgres@postgres:5432/postgres?schema=auth
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=auth
     volumes:
       - .:/app
       - /app/node_modules
-    command: npm run start:dev -- auth-service
+    command: >
+        sh -c "
+        npx prisma migrate deploy --schema=apps/auth-service/prisma/schema.prisma &&
+        npm run start:dev -- auth-service
+        "
     depends_on:
       - postgres
       - kafka
@@ -70,11 +74,15 @@ services:
       context: .
     working_dir: /app
     environment:
-      - DATABASE_URL= postgresql://postgres:postgres@postgres:5432/postgres?schema=order
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=order
     volumes:
       - .:/app
       - /app/node_modules
-    command: npm run start:dev -- order-service
+    command: >
+        sh -c "
+        npx prisma migrate deploy --schema=apps/order-service/prisma/schema.prisma &&
+        npm run start:dev -- order-service
+        "
     depends_on:
       - postgres
       - kafka
@@ -97,11 +105,15 @@ services:
       context: .
     working_dir: /app
     environment:
-      - DATABASE_URL= postgresql://postgres:postgres@postgres:5432/postgres?schema=tracking
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=tracking
     volumes:
       - .:/app
       - /app/node_modules
-    command: npm run start:dev -- tracking-service
+    command: >
+        sh -c "
+        npx prisma migrate deploy --schema=apps/tracking-service/prisma/schema.prisma &&
+        npm run start:dev -- tracking-service
+        "
     depends_on:
       - kafka
 
@@ -110,11 +122,15 @@ services:
       context: .
     working_dir: /app
     environment:
-      - DATABASE_URL= postgresql://postgres:postgres@postgres:5432/postgres?schema=notification
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=notification
     volumes:
       - .:/app
       - /app/node_modules
-    command: npm run start:dev -- notification-service
+    command: >
+        sh -c "
+        npx prisma migrate deploy --schema=apps/notification-service/prisma/schema.prisma &&
+        npm run start:dev -- notification-service
+        "
     depends_on:
       - kafka
 
