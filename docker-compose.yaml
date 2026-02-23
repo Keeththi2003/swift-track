@@ -197,7 +197,7 @@ services:
    build: ./frontend/driver-app
    container_name: driver-app
    ports:
-     - "5173:5174"
+     - "5174:5173"
    volumes:
      - ./frontend/driver-app:/app
      - /app/node_modules
