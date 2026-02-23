@@ -27,6 +27,8 @@ enum NotificationType {
   ORDER_CONFIRMED
   ORDER_FAILED
   SHIPMENT_UPDATE
+  DELIVERY_COMPLETED
+  DELIVERY_FAILED
 
   @@schema("notification")
 
