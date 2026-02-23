@@ -15,6 +15,42 @@
         "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
       }
     },
+    "auth-service": {
+      "type": "application",
+      "root": "apps/auth-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/auth-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/auth-service/tsconfig.app.json"
+      }
+    },
+    "cms-adapter": {
+      "type": "application",
+      "root": "apps/adapters/cms-adapter",
+      "entryFile": "main",
+      "sourceRoot": "apps/adapters/cms-adapter/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/adapters/cms-adapter/tsconfig.app.json"
+      }
+    },
+    "cms-mock": {
+      "type": "application",
+      "root": "apps/mocks/cms-mock",
+      "entryFile": "main",
+      "sourceRoot": "apps/mocks/cms-mock/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/mocks/cms-mock/tsconfig.app.json"
+      }
+    },
+    "notification-service": {
+      "type": "application",
+      "root": "apps/notification-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/notification-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/notification-service/tsconfig.app.json"
+      }
+    },
     "order-service": {
       "type": "application",
       "root": "apps/order-service",
@@ -22,6 +58,24 @@
       "sourceRoot": "apps/order-service/src",
       "compilerOptions": {
         "tsConfigPath": "apps/order-service/tsconfig.app.json"
+      }
+    },
+    "ros-adapter": {
+      "type": "application",
+      "root": "apps/adapters/ros-adapter",
+      "entryFile": "main",
+      "sourceRoot": "apps/adapters/ros-adapter/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/adapters/ros-adapter/tsconfig.app.json"
+      }
+    },
+    "ros-mock": {
+      "type": "application",
+      "root": "apps/mocks/ros-mock",
+      "entryFile": "main",
+      "sourceRoot": "apps/mocks/ros-mock/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/mocks/ros-mock/tsconfig.app.json"
       }
     },
     "saga-orchestrator": {
@@ -42,33 +96,6 @@
         "tsConfigPath": "apps/tracking-service/tsconfig.app.json"
       }
     },
-    "notification-service": {
-      "type": "application",
-      "root": "apps/notification-service",
-      "entryFile": "main",
-      "sourceRoot": "apps/notification-service/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/notification-service/tsconfig.app.json"
-      }
-    },
-    "cms-adapter": {
-      "type": "application",
-      "root": "apps/adapters/cms-adapter",
-      "entryFile": "main",
-      "sourceRoot": "apps/adapters/cms-adapter/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/adapters/cms-adapter/tsconfig.app.json"
-      }
-    },
-    "ros-adapter": {
-      "type": "application",
-      "root": "apps/adapters/ros-adapter",
-      "entryFile": "main",
-      "sourceRoot": "apps/adapters/ros-adapter/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/adapters/ros-adapter/tsconfig.app.json"
-      }
-    },
     "wms-adapter": {
       "type": "application",
       "root": "apps/adapters/wms-adapter",
@@ -76,24 +103,6 @@
       "sourceRoot": "apps/adapters/wms-adapter/src",
       "compilerOptions": {
         "tsConfigPath": "apps/adapters/wms-adapter/tsconfig.app.json"
-      }
-    },
-    "cms-mock": {
-      "type": "application",
-      "root": "apps/mocks/cms-mock",
-      "entryFile": "main",
-      "sourceRoot": "apps/mocks/cms-mock/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/mocks/cms-mock/tsconfig.app.json"
-      }
-    },
-    "ros-mock": {
-      "type": "application",
-      "root": "apps/mocks/ros-mock",
-      "entryFile": "main",
-      "sourceRoot": "apps/mocks/ros-mock/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/mocks/ros-mock/tsconfig.app.json"
       }
     },
     "wms-mock": {
