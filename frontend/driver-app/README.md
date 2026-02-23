@@ -1,75 +1,268 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+# SwiftTrack — Driver Application
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Frontend application for the **Swift Logistics Microservices System** (Driver Interface).
 
-## React Compiler
+This driver portal communicates exclusively with the **API Gateway** and provides:
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+* Driver authentication
+* View assigned delivery manifest
+* View optimized delivery route (logical order)
+* Real-time delivery updates
+* Mark package as delivered or failed
+* Delivery status monitoring dashboard
 
-Note: This will impact Vite dev & build performances.
+---
 
-## Expanding the ESLint configuration
+# Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+* React (Vite)
+* TypeScript
+* Axios
+* Socket.IO Client (Real-time updates)
+* Docker
+* Tailwind CSS
+* Shadcn UI
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# Project Structure (Example)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+driver-app/
+│
+├── public/                     # Static assets
+│
+├── src/
+│   ├── components/             # Reusable UI components
+│   │   ├── Layout/
+│   │   ├── Navbar/
+│   │   └── common/
+│   │
+│   ├── pages/                  # Page-level components
+│   │   ├── Login.tsx
+│   │   ├── Dashboard.tsx
+│   │   ├── AssignedDeliveries.tsx
+│   │   └── DeliveryDetails.tsx
+│   │
+│   ├── services/               # API & WebSocket layer
+│   │   ├── api.ts
+│   │   └── socket.ts
+│   │
+│   ├── hooks/                  # Custom React hooks
+│   │
+│   ├── types/                  # TypeScript interfaces & models
+│   │
+│   ├── App.tsx                 # Root component
+│   └── main.tsx                # Entry point
+│
+├── Dockerfile
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# Architecture Principle
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The Driver App communicates only with:
+
 ```
+API Gateway
+```
+
+Never directly with:
+
+* driver-service
+* tracking-service
+* order-service
+* saga-orchestrator
+* adapters
+* mocks
+
+Architecture flow:
+
+```
+Driver Browser
+     ↓
+React Driver App (5174)
+     ↓
+API Gateway (3000)
+     ↓
+Driver Service
+     ↓
+Kafka
+     ↓
+Tracking Service (WebSocket Broadcast)
+```
+
+This ensures:
+
+* Clean service isolation
+* Secure centralized authentication
+* Proper microservices architecture
+* Event-driven communication model
+
+---
+
+# ⚡ Real-Time Updates
+
+The Driver App connects to the backend via WebSocket for real-time updates.
+
+Used for:
+
+* Route updates
+* Delivery assignment notifications
+* Delivery status changes
+* High-priority order alerts
+
+Flow:
+
+```
+Kafka Event
+   ↓
+Tracking Service
+   ↓
+WebSocket Gateway
+   ↓
+Driver App (Socket.IO Client)
+```
+
+This satisfies the real-time update requirement defined in the middleware architecture design.
+
+---
+
+# Environment Configuration
+
+Create `.env` file in the driver-app root:
+
+```
+API_URL=http://localhost:3000
+SOCKET_URL=http://localhost:3000
+```
+
+Configure Axios:
+
+```ts
+// src/services/api.ts
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL,
+});
+```
+
+Configure WebSocket:
+
+```ts
+// src/services/socket.ts
+import { io } from "socket.io-client";
+
+export const socket = io(import.meta.env.VITE_SOCKET_URL);
+```
+
+---
+
+# Security Model
+
+Driver App uses:
+
+* JWT-based authentication
+* Role-based access control (DRIVER role)
+* Secure API Gateway validation
+* CORS protection
+* Token stored in localStorage (development mode)
+
+Only authenticated drivers can:
+
+* View assigned deliveries
+* Update delivery status
+* Access route information
+
+---
+
+# Running the Application
+
+---
+
+## Option 1 — Local Development (Without Docker)
+
+Inside `driver-app`:
+
+```bash
+npm install
+npm run dev
+```
+
+Access:
+
+```
+http://localhost:5173
+```
+
+Ensure API Gateway is running on:
+
+```
+http://localhost:3000
+```
+
+---
+
+## Option 2 — Docker Development Mode
+
+From project root:
+
+```bash
+docker compose up --build
+```
+
+Driver App will run at:
+
+```
+http://localhost:5174
+```
+
+Hot reload is enabled via volume mounting (if configured).
+
+---
+
+# CORS Configuration
+
+API Gateway must allow both frontends:
+
+```ts
+app.enableCors({
+  origin: [
+    "http://localhost:5174", // Driver App
+  ],
+});
+```
+
+Without proper CORS configuration, browser requests will fail.
+
+---
+
+# Recommended Development Workflow
+
+1. Start backend stack:
+
+   ```
+   docker compose up
+   ```
+
+2. Start Driver App
+
+   * Either via Docker
+   * Or via local `npm run dev`
+
+3. Implement feature-by-feature:
+
+   * Driver Login
+   * View Assigned Deliveries
+   * Mark Delivered / Failed
+   * Real-time updates via WebSocket
+
+---
