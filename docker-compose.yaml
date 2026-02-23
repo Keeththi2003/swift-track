@@ -41,7 +41,7 @@ services:
     container_name: auth-service
     working_dir: /app
     environment:
-      - DATABASE_URL=${AUTH_DATABASE_URL}
+      - AUTH_DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=auth
     volumes:
       - .:/app
       - /app/node_modules
@@ -74,7 +74,7 @@ services:
       context: .
     working_dir: /app
     environment:
-      - DATABASE_URL=${ORDER_DATABASE_URL}
+      - ORDER_DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=order
     volumes:
       - .:/app
       - /app/node_modules
@@ -105,7 +105,7 @@ services:
       context: .
     working_dir: /app
     environment:
-      - DATABASE_URL=${TRACKING_DATABASE_URL}
+      - TRACKING_DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=tracking
     volumes:
       - .:/app
       - /app/node_modules
@@ -122,7 +122,7 @@ services:
       context: .
     working_dir: /app
     environment:
-      - DATABASE_URL=${NOTIFICATION_DATABASE_URL}
+      - NOTIFICATION_DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=notification
     volumes:
       - .:/app
       - /app/node_modules
