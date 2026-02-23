@@ -22,7 +22,7 @@ This project demonstrates:
 | Name                        | Index Number        |
 | --------------------------- | ------------------- |
 | K.Keeththigan               | 23000937            |
-| Member 2 Name               | [Index Number]      |
+| P.Dilaxshan                 | 23000309            |
 | Member 3 Name               | [Index Number]      |
 | Member 4 Name               | [Index Number]      |
 

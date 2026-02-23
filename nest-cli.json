@@ -42,6 +42,15 @@
         "tsConfigPath": "apps/mocks/cms-mock/tsconfig.app.json"
       }
     },
+    "driver-service": {
+      "type": "application",
+      "root": "apps/driver-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/driver-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/driver-service/tsconfig.app.json"
+      }
+    },
     "notification-service": {
       "type": "application",
       "root": "apps/notification-service",

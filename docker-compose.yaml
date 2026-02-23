@@ -117,6 +117,17 @@ services:
     depends_on:
       - kafka
 
+  driver-service:
+    build:
+      context: .
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run start:dev -- driver-service
+    depends_on:
+      - kafka
+
   notification-service:
     build:
       context: .
@@ -194,9 +205,9 @@ services:
       - /app/node_modules
     command: npm run start:dev -- wms-mock
 
-  frontend:
+  client-app:
    build: ./frontend/swift-track
-   container_name: frontend
+   container_name: client-app
    ports:
      - "5173:5173"
    volumes:
@@ -204,6 +215,18 @@ services:
      - /app/node_modules
    depends_on:
      - api-gateway
+
+  driver-app:
+   build: ./frontend/driver-app
+   container_name: driver-app
+   ports:
+     - "5174:5173"
+   volumes:
+     - ./frontend/driver-app:/app
+     - /app/node_modules
+   depends_on:
+      - api-gateway
+    
 
 volumes:
   postgres_data:
