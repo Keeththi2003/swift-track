@@ -10,12 +10,17 @@ generator client {
 }
 
 model Shipment {
-  id           String          @id @default(uuid())
-  orderId      String          @unique
-  currentStage ShipmentStage   @default(CREATED)
-  location     String?
-  createdAt    DateTime        @default(now())
-  updatedAt    DateTime        @updatedAt
+  id            String          @id @default(uuid())
+  orderId       String          @unique
+  driverId      String?
+  currentStage  ShipmentStage   @default(CREATED)
+  location      String?
+  proofUrl      String?
+  failureReason String?
+  routeOrder    Int?
+
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
 
   events ShipmentEvent[]
 
@@ -26,6 +31,7 @@ model Shipment {
 model ShipmentEvent {
   id          String        @id @default(uuid())
   shipmentId  String
+  driverId    String?
   stage       ShipmentStage
   location    String?
   timestamp   DateTime      @default(now())
