@@ -2,6 +2,7 @@ import { createContext, useState, type ReactNode } from "react";
 
 interface User {
   id: string;
+  fullName: string;
   email: string;
   role: string;
 }
@@ -36,4 +37,4 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       {children}
     </AuthContext.Provider>
   );
-};
+}; 
