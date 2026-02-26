@@ -64,7 +64,7 @@ services:
       - .:/app
     command: npm run start:dev -- api-gateway
     ports:
-      - "3000:3000"
+      - "3005:3000"
     depends_on:
       - postgres
       - kafka
