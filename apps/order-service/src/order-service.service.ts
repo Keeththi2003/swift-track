@@ -1,7 +1,6 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { ClientKafka } from '@nestjs/microservices';
 import { PrismaService } from './prisma.service';
-import { OrderStatus } from './generated';
 import { v4 as uuid } from 'uuid';
 
 @Injectable()
@@ -23,7 +22,7 @@ export class OrderService {
   const order = await this.prisma.order.create({
     data: {
       customerId: dto.customerId,
-      status: OrderStatus.PENDING,
+      status: 'PENDING',
 
       pickupAddress: dto.pickupAddress,
       deliveryAddress: dto.deliveryAddress,
@@ -70,7 +69,7 @@ export class OrderService {
   return order;
 }
 
-  async updateStatus(orderId: string, status: OrderStatus) {
+  async updateStatus(orderId: string, status: string) {
   return this.prisma.order.update({
     where: { id: orderId },
     data: { status },
