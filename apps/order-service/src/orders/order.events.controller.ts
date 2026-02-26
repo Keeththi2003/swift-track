@@ -1,7 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { OrderService } from './order.service';
-import { OrderStatus } from '@prisma/client';
+import { OrderStatus } from '../generated';
 
 @Controller()
 export class OrderEventsController {
