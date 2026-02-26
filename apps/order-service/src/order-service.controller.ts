@@ -1,12 +1,22 @@
-import { Controller, Get } from '@nestjs/common';
-import { OrderServiceService } from './order-service.service';
+import { Controller } from '@nestjs/common';
+import { MessagePattern, Payload } from '@nestjs/microservices';
+import { OrderService } from './order-service.service';
 
 @Controller()
-export class OrderServiceController {
-  constructor(private readonly orderServiceService: OrderServiceService) {}
+export class OrderController {
+  constructor(private readonly orderService: OrderService) {}
 
-  @Get()
-  getHello(): string {
-    return this.orderServiceService.getHello();
+  @MessagePattern('order.failed')
+  async handleOrderFailed(@Payload() message: any) {
+    const { orderId } = message.value.payload;
+
+    await this.orderService.updateStatus(orderId, 'FAILED');
+  }
+
+  @MessagePattern('order.confirmed')
+  async handleOrderConfirmed(@Payload() message: any) {
+    const { orderId } = message.value.payload;
+
+    await this.orderService.updateStatus(orderId, 'CONFIRMED');
   }
 }

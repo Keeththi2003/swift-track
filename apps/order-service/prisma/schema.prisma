@@ -6,21 +6,32 @@ datasource db {
 
 generator client {
   provider = "prisma-client-js"
+  output   = "../src/generated"
 }
 
 model Order {
-  id            String      @id @default(uuid())
-  customerId    String
-  status        OrderStatus @default(PENDING)
-  totalAmount   Float
-  currency      String      @default("USD")
-  referenceCode String      @unique
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
+  id              String      @id @default(uuid())
+  customerId      String
+  status          OrderStatus @default(PENDING)
 
-  items OrderItem[]
+  // Logistics Data (Required for Tracking & Driver)
+  pickupAddress   String
+  deliveryAddress String
+  contactName     String
+  contactPhone    String
+
+  // Business Data
+  totalAmount     Float
+  currency        String      @default("USD")
+  referenceCode   String      @unique
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  items           OrderItem[]
 
   @@index([customerId])
+  @@index([status])
   @@map("orders")
   @@schema("order")
 }
@@ -32,7 +43,7 @@ model OrderItem {
   quantity  Int
   price     Float
 
-  order Order @relation(fields: [orderId], references: [id])
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
   @@index([orderId])
   @@map("order_items")
@@ -42,10 +53,9 @@ model OrderItem {
 enum OrderStatus {
   PENDING
   CONFIRMED
-  CANCELLED
   FAILED
   COMPLETED
+  CANCELLED
 
   @@schema("order")
-
 }
