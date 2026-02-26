@@ -1,7 +1,7 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { ClientKafka } from '@nestjs/microservices';
 import { PrismaService } from './prisma.service';
-import { OrderStatus } from '@prisma/client';
+import { OrderStatus } from './generated';
 import { v4 as uuid } from 'uuid';
 
 @Injectable()
