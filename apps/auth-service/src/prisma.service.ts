@@ -1,6 +1,5 @@
 import { Injectable, OnModuleInit, INestApplication } from '@nestjs/common';
-import { PrismaClient } from './generated';
-
+import { PrismaClient } from '.prisma/auth-client';
 @Injectable()
 export class PrismaService
   extends PrismaClient

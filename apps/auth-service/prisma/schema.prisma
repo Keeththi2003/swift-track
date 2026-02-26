@@ -5,8 +5,9 @@ datasource db {
 }
 
 generator client {
-  provider = "prisma-client-js"
-  output   = "../src/generated"
+  provider        = "prisma-client-js"
+  output          = "../../../node_modules/.prisma/auth-client"
+  previewFeatures = ["multiSchema"]
 }
 
 model User {
