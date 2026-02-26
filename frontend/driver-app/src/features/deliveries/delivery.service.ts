@@ -21,3 +21,8 @@ export const markFailed = async (id: string, reason: string) => {
     reason,
   });
 };
+
+export const fetchDeliveries = async () => {
+  const response = await api.get("/driver/deliveries");
+  return response.data;
+};
