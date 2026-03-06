@@ -114,4 +114,94 @@ export class GatewayController {
       customerId: req.user.sub,
     });
   }
+
+  // ─── TRACKING ROUTES ───
+
+  @UseGuards(JwtAuthGuard)
+  @Get('tracking/shipments')
+  getAllShipments(@Query('stage') stage?: string) {
+    const query = stage ? `?stage=${stage}` : '';
+    return this.gatewayService.getFromTracking(`/tracking/shipments${query}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('tracking/shipments/active')
+  getActiveShipments() {
+    return this.gatewayService.getFromTracking('/tracking/shipments/active');
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('tracking/shipments/driver/:driverId')
+  getShipmentsByDriver(@Param('driverId') driverId: string) {
+    return this.gatewayService.getFromTracking(
+      `/tracking/shipments/driver/${driverId}`,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('tracking/shipments/my-deliveries')
+  getMyDeliveries(@Req() req: any) {
+    return this.gatewayService.getFromTracking(
+      `/tracking/shipments/driver/${req.user.sub}`,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('tracking/shipments/order/:orderId')
+  getShipmentByOrderId(@Param('orderId') orderId: string) {
+    return this.gatewayService.getFromTracking(
+      `/tracking/shipments/order/${orderId}`,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('tracking/shipments/:id')
+  getShipment(@Param('id') id: string) {
+    return this.gatewayService.getFromTracking(`/tracking/shipments/${id}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('tracking/shipments/:id/assign-driver')
+  assignDriver(@Param('id') id: string, @Body() body: any) {
+    return this.gatewayService.patchTracking(
+      `/tracking/shipments/${id}/assign-driver`,
+      body,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('tracking/shipments/:id/stage')
+  updateShipmentStage(@Param('id') id: string, @Body() body: any) {
+    return this.gatewayService.patchTracking(
+      `/tracking/shipments/${id}/stage`,
+      body,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('tracking/shipments/:id/location')
+  updateShipmentLocation(@Param('id') id: string, @Body() body: any) {
+    return this.gatewayService.patchTracking(
+      `/tracking/shipments/${id}/location`,
+      body,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('tracking/shipments/:id/complete')
+  completeDelivery(@Param('id') id: string, @Body() body: any) {
+    return this.gatewayService.patchTracking(
+      `/tracking/shipments/${id}/complete`,
+      body,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('tracking/shipments/:id/fail')
+  failDelivery(@Param('id') id: string, @Body() body: any) {
+    return this.gatewayService.patchTracking(
+      `/tracking/shipments/${id}/fail`,
+      body,
+    );
+  }
 }
