@@ -7,6 +7,7 @@ export class GatewayService {
   private readonly ORDER_URL = 'http://order-service:3001';
   private readonly TRACKING_URL = 'http://tracking-service:3003';
   private readonly DRIVER_URL = 'http://driver-service:3004';
+  private readonly NOTIFICATION_URL = 'http://notification-service:3005';
 
   constructor(private http: HttpService) {}
 
@@ -83,6 +84,31 @@ export class GatewayService {
   async patchDriver(path: string, body: any) {
     const res = await this.http.axiosRef.patch(
       `${this.DRIVER_URL}${path}`,
+      body,
+    );
+    return res.data;
+  }
+
+  // ─── NOTIFICATION SERVICE ───
+
+  async getFromNotification(path: string) {
+    const res = await this.http.axiosRef.get(
+      `${this.NOTIFICATION_URL}${path}`,
+    );
+    return res.data;
+  }
+
+  async postToNotification(path: string, body: any) {
+    const res = await this.http.axiosRef.post(
+      `${this.NOTIFICATION_URL}${path}`,
+      body,
+    );
+    return res.data;
+  }
+
+  async patchNotification(path: string, body: any) {
+    const res = await this.http.axiosRef.patch(
+      `${this.NOTIFICATION_URL}${path}`,
       body,
     );
     return res.data;
