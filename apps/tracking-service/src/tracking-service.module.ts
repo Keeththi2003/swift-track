@@ -1,10 +1,26 @@
 import { Module } from '@nestjs/common';
-import { TrackingServiceController } from './tracking-service.controller';
-import { TrackingServiceService } from './tracking-service.service';
+import { ClientsModule, Transport } from '@nestjs/microservices';
+import { TrackingController } from './tracking-service.controller';
+import { TrackingEventsController } from './tracking-events.controller';
+import { TrackingService } from './tracking-service.service';
+import { DatabaseService } from './database.service';
 
 @Module({
-  imports: [],
-  controllers: [TrackingServiceController],
-  providers: [TrackingServiceService],
+  imports: [
+    ClientsModule.register([
+      {
+        name: 'KAFKA_SERVICE',
+        transport: Transport.KAFKA,
+        options: {
+          client: {
+            clientId: 'tracking-producer',
+            brokers: ['kafka:9092'],
+          },
+        },
+      },
+    ]),
+  ],
+  controllers: [TrackingController, TrackingEventsController],
+  providers: [TrackingService, DatabaseService],
 })
 export class TrackingServiceModule {}
