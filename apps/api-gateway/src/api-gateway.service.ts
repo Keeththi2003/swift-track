@@ -6,6 +6,7 @@ export class GatewayService {
   private readonly AUTH_URL = 'http://auth-service:3002';
   private readonly ORDER_URL = 'http://order-service:3001';
   private readonly TRACKING_URL = 'http://tracking-service:3003';
+  private readonly DRIVER_URL = 'http://driver-service:3004';
 
   constructor(private http: HttpService) {}
 
@@ -59,6 +60,29 @@ export class GatewayService {
   async patchTracking(path: string, body: any) {
     const res = await this.http.axiosRef.patch(
       `${this.TRACKING_URL}${path}`,
+      body,
+    );
+    return res.data;
+  }
+
+  // ─── DRIVER SERVICE ───
+
+  async getFromDriver(path: string) {
+    const res = await this.http.axiosRef.get(`${this.DRIVER_URL}${path}`);
+    return res.data;
+  }
+
+  async postToDriver(path: string, body: any) {
+    const res = await this.http.axiosRef.post(
+      `${this.DRIVER_URL}${path}`,
+      body,
+    );
+    return res.data;
+  }
+
+  async patchDriver(path: string, body: any) {
+    const res = await this.http.axiosRef.patch(
+      `${this.DRIVER_URL}${path}`,
       body,
     );
     return res.data;
