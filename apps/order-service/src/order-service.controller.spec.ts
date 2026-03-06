@@ -1,22 +1,22 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { OrderServiceController } from './order-service.controller';
-import { OrderServiceService } from './order-service.service';
+import { OrderController } from './order-service.controller';
+import { OrderService } from './order-service.service';
 
-describe('OrderServiceController', () => {
-  let orderServiceController: OrderServiceController;
+describe('OrderController', () => {
+  let orderController: OrderController;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
-      controllers: [OrderServiceController],
-      providers: [OrderServiceService],
+      controllers: [OrderController],
+      providers: [OrderService],
     }).compile();
 
-    orderServiceController = app.get<OrderServiceController>(OrderServiceController);
+    orderController = app.get<OrderController>(OrderController);
   });
 
   describe('root', () => {
     it('should return "Hello World!"', () => {
-      expect(orderServiceController.getHello()).toBe('Hello World!');
+      expect(orderController.getHello()).toBe('Hello World!');
     });
   });
 });

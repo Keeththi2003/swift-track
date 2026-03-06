@@ -45,11 +45,7 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-    command: >
-        sh -c "
-        npx prisma migrate deploy --schema=apps/auth-service/prisma/schema.prisma &&
-        npm run start:dev -- auth-service
-        "
+    command: npm run start:dev -- auth-service
     depends_on:
       - postgres
       - kafka
@@ -78,11 +74,7 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-    command: >
-        sh -c "
-        npx prisma migrate deploy --schema=apps/order-service/prisma/schema.prisma &&
-        npm run start:dev -- order-service
-        "
+    command: npm run start:dev -- order-service
     depends_on:
       - postgres
       - kafka
@@ -109,11 +101,7 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-    command: >
-        sh -c "
-        npx prisma migrate deploy --schema=apps/tracking-service/prisma/schema.prisma &&
-        npm run start:dev -- tracking-service
-        "
+    command: npm run start:dev -- tracking-service
     depends_on:
       - kafka
       - postgres
@@ -141,11 +129,7 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-    command: >
-        sh -c "
-        npx prisma migrate deploy --schema=apps/notification-service/prisma/schema.prisma &&
-        npm run start:dev -- notification-service
-        "
+    command: npm run start:dev -- notification-service
     depends_on:
       - kafka
       - postgres

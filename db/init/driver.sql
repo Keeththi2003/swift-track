@@ -1,10 +1,17 @@
--- CreateEnum
+-- Driver service initial schema (raw SQL)
+CREATE SCHEMA IF NOT EXISTS driver;
+
+SET search_path = driver, public;
+
+-- Enum and table definitions based on former Prisma migrations
+
+-- Driver status enum
 CREATE TYPE "DriverStatus" AS ENUM ('AVAILABLE', 'BUSY', 'OFFLINE');
 
--- CreateEnum
+-- Assignment status enum
 CREATE TYPE "AssignmentStatus" AS ENUM ('ASSIGNED', 'IN_PROGRESS', 'COMPLETED', 'FAILED');
 
--- CreateTable
+-- Drivers table
 CREATE TABLE "drivers" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
@@ -16,7 +23,7 @@ CREATE TABLE "drivers" (
     CONSTRAINT "drivers_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
+-- Assignments table
 CREATE TABLE "assignments" (
     "id" TEXT NOT NULL,
     "orderId" TEXT NOT NULL,
@@ -28,11 +35,9 @@ CREATE TABLE "assignments" (
     CONSTRAINT "assignments_pkey" PRIMARY KEY ("id")
 );
 
--- CreateIndex
+-- Indexes
 CREATE UNIQUE INDEX "drivers_userId_key" ON "drivers"("userId");
-
--- CreateIndex
 CREATE INDEX "assignments_driverId_idx" ON "assignments"("driverId");
 
--- AddForeignKey
+-- Foreign key
 ALTER TABLE "assignments" ADD CONSTRAINT "assignments_driverId_fkey" FOREIGN KEY ("driverId") REFERENCES "drivers"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
