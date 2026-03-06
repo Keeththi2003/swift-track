@@ -5,9 +5,20 @@ export class CreateOrderDto {
   contactName: string;
   contactPhone: string;
   currency?: string;
-  items: {
-    productId: string;
-    quantity: number;
-    price: number;
-  }[];
+  notes?: string;
+  weight?: number;
+  scheduledPickup?: string;
+  items: OrderItemDto[];
+}
+
+export class OrderItemDto {
+  productId: string;
+  productName?: string;
+  quantity: number;
+  price: number;
+  weight?: number;
+}
+
+export class UpdateOrderStatusDto {
+  status: string;
 }

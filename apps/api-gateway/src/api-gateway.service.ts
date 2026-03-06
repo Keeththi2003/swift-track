@@ -31,4 +31,12 @@ export class GatewayService {
     const res = await this.http.axiosRef.get(`${this.ORDER_URL}${path}`);
     return res.data;
   }
+
+  async patchOrder(path: string, body: any) {
+    const res = await this.http.axiosRef.patch(
+      `${this.ORDER_URL}${path}`,
+      body,
+    );
+    return res.data;
+  }
 }

@@ -2,8 +2,10 @@ import {
   Controller,
   Post,
   Get,
+  Patch,
   Body,
   Param,
+  Query,
   Headers,
   UseGuards,
   Req,
@@ -69,8 +71,47 @@ export class GatewayController {
   }
 
   @UseGuards(JwtAuthGuard)
+  @Get('orders')
+  getAllOrders(@Query('status') status?: string) {
+    const query = status ? `?status=${status}` : '';
+    return this.gatewayService.getFromOrder(`/orders${query}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('orders/customer/:customerId')
+  getOrdersByCustomer(@Param('customerId') customerId: string) {
+    return this.gatewayService.getFromOrder(`/orders/customer/${customerId}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('orders/my-orders')
+  getMyOrders(@Req() req: any) {
+    return this.gatewayService.getFromOrder(`/orders/customer/${req.user.sub}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
   @Get('orders/:id')
   getOrder(@Param('id') id: string) {
     return this.gatewayService.getFromOrder(`/orders/${id}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('orders/:id/status')
+  updateOrderStatus(
+    @Param('id') id: string,
+    @Body() body: any,
+  ) {
+    return this.gatewayService.patchOrder(`/orders/${id}/status`, body);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('orders/:id/cancel')
+  cancelOrder(
+    @Param('id') id: string,
+    @Req() req: any,
+  ) {
+    return this.gatewayService.patchOrder(`/orders/${id}/cancel`, {
+      customerId: req.user.sub,
+    });
   }
 }
