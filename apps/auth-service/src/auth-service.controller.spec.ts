@@ -1,22 +1,28 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { AuthServiceController } from './auth-service.controller';
-import { AuthServiceService } from './auth-service.service';
+import { AuthController } from './auth-service.controller';
+import { AuthService } from './auth-service.service';
 
-describe('AuthServiceController', () => {
-  let authServiceController: AuthServiceController;
+describe('AuthController', () => {
+  let controller: AuthController;
 
   beforeEach(async () => {
+    const mockAuthService = {
+      register: jest.fn().mockResolvedValue({ accessToken: 'token', user: {} }),
+      login: jest.fn().mockResolvedValue({ accessToken: 'token', user: {} }),
+      getProfile: jest.fn().mockResolvedValue({}),
+      getAllUsers: jest.fn().mockResolvedValue([]),
+      getUsersByRole: jest.fn().mockResolvedValue([]),
+    };
+
     const app: TestingModule = await Test.createTestingModule({
-      controllers: [AuthServiceController],
-      providers: [AuthServiceService],
+      controllers: [AuthController],
+      providers: [{ provide: AuthService, useValue: mockAuthService }],
     }).compile();
 
-    authServiceController = app.get<AuthServiceController>(AuthServiceController);
+    controller = app.get<AuthController>(AuthController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(authServiceController.getHello()).toBe('Hello World!');
-    });
+  it('should be defined', () => {
+    expect(controller).toBeDefined();
   });
 });
