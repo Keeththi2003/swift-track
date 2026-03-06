@@ -1,10 +1,19 @@
 import { api } from "@/lib/api";
 
-export const fetchNotifications = async () => {
-  const response = await api.get("/notifications");
+export const fetchMyNotifications = async () => {
+  const response = await api.get("/notifications/my-notifications");
   return response.data;
 };
 
-export const markAsRead = async (id: string) => {
-  await api.patch(`/notifications/${id}/read`);
+export const fetchUnreadCount = async () => {
+  const response = await api.get("/notifications/my-unread-count");
+  return response.data;
+};
+
+export const markAsRead = async (ids: string[]) => {
+  await api.patch("/notifications/mark-read", { ids });
+};
+
+export const markAllAsRead = async () => {
+  await api.patch("/notifications/mark-all-read");
 };
