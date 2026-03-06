@@ -3,7 +3,7 @@ import { CmsMockController } from './cms-mock.controller';
 import { CmsMockService } from './cms-mock.service';
 
 describe('CmsMockController', () => {
-  let cmsMockController: CmsMockController;
+  let controller: CmsMockController;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
@@ -11,12 +11,23 @@ describe('CmsMockController', () => {
       providers: [CmsMockService],
     }).compile();
 
-    cmsMockController = app.get<CmsMockController>(CmsMockController);
+    controller = app.get<CmsMockController>(CmsMockController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(cmsMockController.getHello()).toBe('Hello World!');
+  it('should be defined', () => {
+    expect(controller).toBeDefined();
+  });
+
+  it('should return seeded clients', () => {
+    const clients = controller.getClients();
+    expect(clients.length).toBeGreaterThan(0);
+  });
+
+  it('should return health', () => {
+    expect(controller.health()).toEqual({
+      status: 'ok',
+      service: 'cms-mock',
+      protocol: 'SOAP/XML',
     });
   });
 });

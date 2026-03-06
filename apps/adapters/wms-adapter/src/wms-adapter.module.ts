@@ -1,9 +1,25 @@
 import { Module } from '@nestjs/common';
+import { ClientsModule, Transport } from '@nestjs/microservices';
 import { WmsAdapterController } from './wms-adapter.controller';
 import { WmsAdapterService } from './wms-adapter.service';
 
 @Module({
-  imports: [],
+  imports: [
+    ClientsModule.register([
+      {
+        name: 'KAFKA_SERVICE',
+        transport: Transport.KAFKA,
+        options: {
+          client: {
+            brokers: [process.env.KAFKA_BROKER || 'kafka:9092'],
+          },
+          consumer: {
+            groupId: 'wms-adapter-producer-group',
+          },
+        },
+      },
+    ]),
+  ],
   controllers: [WmsAdapterController],
   providers: [WmsAdapterService],
 })
