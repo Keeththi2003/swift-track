@@ -30,7 +30,7 @@ export default function DriverLoginPage() {
         return;
       }
 
-      login(response.data.token, response.data.user);
+      login(response.data.accessToken, response.data.user);
       navigate("/");
     } catch {
       setError("Invalid credentials");
