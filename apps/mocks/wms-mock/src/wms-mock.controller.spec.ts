@@ -1,10 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { WmsMockController } from './wms-mock.controller';
-import { WmsMockService } from './wms-mock.service' ;
-
+import { WmsMockService } from './wms-mock.service';
 
 describe('WmsMockController', () => {
-  let wmsMockController: WmsMockController;
+  let controller: WmsMockController;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
@@ -12,12 +11,17 @@ describe('WmsMockController', () => {
       providers: [WmsMockService],
     }).compile();
 
-    wmsMockController = app.get<WmsMockController>(WmsMockController);
+    controller = app.get<WmsMockController>(WmsMockController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(wmsMockController.getHello()).toBe('Hello World!');
-    });
+  it('should be defined', () => {
+    expect(controller).toBeDefined();
+  });
+
+  it('should return health', () => {
+    const health = controller.health();
+    expect(health.status).toBe('ok');
+    expect(health.service).toBe('wms-mock');
+    expect(health.protocol).toBe('TCP/IP');
   });
 });
