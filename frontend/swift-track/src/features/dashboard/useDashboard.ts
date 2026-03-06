@@ -6,6 +6,7 @@ interface Stats {
   pending: number;
   confirmed: number;
   processing: number;
+  dispatched: number;
   inTransit: number;
   delivered: number;
   failed: number;
@@ -28,6 +29,7 @@ export const useDashboard = () => {
           pending: orders.filter((o: any) => o.status === "PENDING").length,
           confirmed: orders.filter((o: any) => o.status === "CONFIRMED").length,
           processing: orders.filter((o: any) => o.status === "PROCESSING").length,
+          dispatched: orders.filter((o: any) => o.status === "DISPATCHED").length,
           inTransit: orders.filter((o: any) => o.status === "IN_TRANSIT").length,
           delivered: orders.filter((o: any) => o.status === "DELIVERED").length,
           failed: orders.filter((o: any) => o.status === "FAILED").length,

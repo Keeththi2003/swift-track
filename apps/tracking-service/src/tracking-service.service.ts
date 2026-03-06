@@ -241,6 +241,28 @@ export class TrackingService {
       },
     });
 
+    // Also emit corresponding order.* events so order status stays in sync
+    const stageToOrderEvent: Record<string, string> = {
+      PICKED_UP: 'order.dispatched',
+      IN_TRANSIT: 'order.in_transit',
+      OUT_FOR_DELIVERY: 'order.out_for_delivery',
+    };
+
+    const orderEvent = stageToOrderEvent[dto.stage];
+    if (orderEvent) {
+      this.kafkaClient.emit(orderEvent, {
+        eventId: uuid(),
+        eventType: orderEvent,
+        aggregateId: shipment.orderId,
+        timestamp: new Date().toISOString(),
+        payload: {
+          orderId: shipment.orderId,
+          driverId: dto.driverId || shipment.driverId,
+          shipmentId,
+        },
+      });
+    }
+
     this.logger.log(
       `Shipment ${shipmentId} stage: ${shipment.currentStage} → ${dto.stage}`,
     );

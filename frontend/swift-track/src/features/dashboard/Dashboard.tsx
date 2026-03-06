@@ -15,9 +15,11 @@ import {
 const statCards = [
   { key: "totalOrders", label: "Total Orders", icon: Package, color: "from-indigo-500 to-blue-600", shadowColor: "shadow-indigo-500/10" },
   { key: "pending", label: "Pending", icon: Clock, color: "from-yellow-500 to-orange-500", shadowColor: "shadow-yellow-500/10" },
+  { key: "confirmed", label: "Confirmed", icon: CheckCircle2, color: "from-sky-500 to-cyan-600", shadowColor: "shadow-sky-500/10" },
+  { key: "processing", label: "Processing", icon: AlertTriangle, color: "from-cyan-500 to-teal-600", shadowColor: "shadow-cyan-500/10" },
+  { key: "dispatched", label: "Dispatched", icon: Truck, color: "from-blue-500 to-indigo-600", shadowColor: "shadow-blue-500/10" },
   { key: "inTransit", label: "In Transit", icon: Truck, color: "from-violet-500 to-purple-600", shadowColor: "shadow-violet-500/10" },
   { key: "delivered", label: "Delivered", icon: CheckCircle2, color: "from-emerald-500 to-green-600", shadowColor: "shadow-emerald-500/10" },
-  { key: "processing", label: "Processing", icon: AlertTriangle, color: "from-cyan-500 to-teal-600", shadowColor: "shadow-cyan-500/10" },
   { key: "failed", label: "Failed", icon: XCircle, color: "from-red-500 to-rose-600", shadowColor: "shadow-red-500/10" },
 ] as const;
 
@@ -42,7 +44,7 @@ export default function Dashboard() {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-4">
         {statCards.map(({ key, label, icon: Icon, color, shadowColor }) => (
           <Card
             key={key}

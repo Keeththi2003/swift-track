@@ -227,16 +227,16 @@ export default function TrackOrderPage() {
                         <span className="text-white">{shipment.metadata.client.name}</span>
                       </div>
                     )}
-                    {shipment.metadata.client.tier && (
+                    {shipment.metadata.client.contractType && (
                       <div className="flex justify-between">
-                        <span className="text-slate-400">Tier</span>
-                        <span className="text-emerald-400 font-medium">{shipment.metadata.client.tier}</span>
+                        <span className="text-slate-400">Contract</span>
+                        <span className="text-emerald-400 font-medium">{shipment.metadata.client.contractType}</span>
                       </div>
                     )}
-                    {shipment.metadata.client.creditLimit != null && (
+                    {shipment.metadata.client.status && (
                       <div className="flex justify-between">
-                        <span className="text-slate-400">Credit Limit</span>
-                        <span className="text-white">${shipment.metadata.client.creditLimit}</span>
+                        <span className="text-slate-400">Status</span>
+                        <span className="text-white">{shipment.metadata.client.status}</span>
                       </div>
                     )}
                   </div>
@@ -266,9 +266,9 @@ export default function TrackOrderPage() {
                       </div>
                     )}
                     {shipment.metadata.route.optimizedPath && (
-                      <div className="flex justify-between">
-                        <span className="text-slate-400">Path</span>
-                        <span className="text-white truncate ml-2">{shipment.metadata.route.optimizedPath}</span>
+                      <div>
+                        <span className="text-slate-400 block mb-1">Route Path</span>
+                        <span className="text-white text-[10px] leading-snug block">{shipment.metadata.route.optimizedPath}</span>
                       </div>
                     )}
                   </div>

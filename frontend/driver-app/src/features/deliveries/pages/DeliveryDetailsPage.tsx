@@ -366,10 +366,10 @@ export default function DeliveryDetailsPage() {
                         <span className="text-white">{delivery.metadata.client.name}</span>
                       </div>
                     )}
-                    {delivery.metadata.client.tier && (
+                    {delivery.metadata.client.contractType && (
                       <div className="flex justify-between">
-                        <span className="text-slate-400">Tier</span>
-                        <span className="text-emerald-400 font-medium">{delivery.metadata.client.tier}</span>
+                        <span className="text-slate-400">Contract</span>
+                        <span className="text-emerald-400 font-medium">{delivery.metadata.client.contractType}</span>
                       </div>
                     )}
                   </div>

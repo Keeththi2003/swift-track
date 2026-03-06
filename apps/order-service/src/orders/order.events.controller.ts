@@ -44,6 +44,14 @@ export class OrderEventsController {
     await this.orderService.updateStatus(orderId, OrderStatus.IN_TRANSIT);
   }
 
+  @MessagePattern('order.out_for_delivery')
+  async handleOutForDelivery(@Payload() message: any) {
+    const { orderId } = message.payload;
+    this.logger.log(`Order out for delivery: ${orderId}`);
+    // Keep as IN_TRANSIT in order status (no separate OUT_FOR_DELIVERY in order enum)
+    await this.orderService.updateStatus(orderId, OrderStatus.IN_TRANSIT);
+  }
+
   @MessagePattern('delivery.completed')
   async handleDelivered(@Payload() message: any) {
     const { orderId } = message.payload;
@@ -57,5 +65,12 @@ export class OrderEventsController {
         new Date(message.payload.deliveredAt),
       );
     }
+  }
+
+  @MessagePattern('delivery.failed')
+  async handleDeliveryFailed(@Payload() message: any) {
+    const { orderId } = message.payload;
+    this.logger.log(`Delivery failed for order: ${orderId}`);
+    await this.orderService.updateStatus(orderId, OrderStatus.FAILED);
   }
 }
