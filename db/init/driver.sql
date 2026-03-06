@@ -1,34 +1,6 @@
 -- Driver service initial schema (raw SQL)
 CREATE SCHEMA IF NOT EXISTS driver;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}  }    await this.pool.end();  async onModuleDestroy() {  }    return this.pool.connect();  async getClient(): Promise<PoolClient> {  }    return this.pool.query<T>(text, params);  query<T = any>(text: string, params?: any[]): Promise<QueryResult<T>> {  }    this.pool = new Pool({ connectionString });    }      throw new Error('DRIVER_DATABASE_URL is not set');    if (!connectionString) {    const connectionString = process.env.DRIVER_DATABASE_URL;  constructor() {  private readonly pool: Pool;export class DatabaseService implements OnModuleDestroy {@Injectable()
 -- Driver status enum
 CREATE TYPE driver."DriverStatus" AS ENUM ('AVAILABLE', 'BUSY', 'OFFLINE');
 

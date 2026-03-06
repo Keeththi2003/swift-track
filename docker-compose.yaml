@@ -11,6 +11,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
 
   zookeeper:
     image: confluentinc/cp-zookeeper:7.6.1
@@ -40,6 +41,7 @@ services:
       context: .
     container_name: auth-service
     working_dir: /app
+    restart: on-failure
     environment:
       - AUTH_DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=auth
     volumes:
@@ -69,6 +71,7 @@ services:
     build:
       context: .
     working_dir: /app
+    restart: on-failure
     environment:
       - ORDER_DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=order
     volumes:
@@ -84,6 +87,7 @@ services:
     build:
       context: .
     working_dir: /app
+    restart: on-failure
     volumes:
       - .:/app
       - /app/node_modules
@@ -96,6 +100,7 @@ services:
     build:
       context: .
     working_dir: /app
+    restart: on-failure
     environment:
         - TRACKING_DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=tracking
     volumes:
@@ -110,6 +115,7 @@ services:
     build:
       context: .
     working_dir: /app
+    restart: on-failure
     environment:
       - DRIVER_DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=driver
     volumes:
@@ -124,6 +130,7 @@ services:
     build:
       context: .
     working_dir: /app
+    restart: on-failure
     environment:
       - NOTIFICATION_DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres?schema=notification
     volumes:
@@ -138,6 +145,7 @@ services:
     build:
       context: .
     working_dir: /app
+    restart: on-failure
     volumes:
       - .:/app
       - /app/node_modules
@@ -149,6 +157,7 @@ services:
     build:
       context: .
     working_dir: /app
+    restart: on-failure
     volumes:
       - .:/app
       - /app/node_modules
@@ -160,6 +169,7 @@ services:
     build:
       context: .
     working_dir: /app
+    restart: on-failure
     volumes:
       - .:/app
       - /app/node_modules
