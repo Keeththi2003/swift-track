@@ -301,4 +301,95 @@ export class GatewayController {
       body,
     );
   }
+
+  // ─── NOTIFICATION ROUTES ───
+
+  @UseGuards(JwtAuthGuard)
+  @Get('notifications')
+  getAllNotifications(
+    @Query('limit') limit?: string,
+    @Query('offset') offset?: string,
+  ) {
+    const params = new URLSearchParams();
+    if (limit) params.append('limit', limit);
+    if (offset) params.append('offset', offset);
+    const query = params.toString() ? `?${params.toString()}` : '';
+    return this.gatewayService.getFromNotification(`/notifications${query}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('notifications/my-notifications')
+  getMyNotifications(
+    @Req() req: any,
+    @Query('status') status?: string,
+    @Query('limit') limit?: string,
+    @Query('offset') offset?: string,
+  ) {
+    const params = new URLSearchParams();
+    if (status) params.append('status', status);
+    if (limit) params.append('limit', limit);
+    if (offset) params.append('offset', offset);
+    const query = params.toString() ? `?${params.toString()}` : '';
+    return this.gatewayService.getFromNotification(
+      `/notifications/user/${req.user.sub}${query}`,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('notifications/my-unread-count')
+  getMyUnreadCount(@Req() req: any) {
+    return this.gatewayService.getFromNotification(
+      `/notifications/user/${req.user.sub}/unread-count`,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('notifications/user/:userId')
+  getNotificationsByUser(
+    @Param('userId') userId: string,
+    @Query('status') status?: string,
+    @Query('limit') limit?: string,
+    @Query('offset') offset?: string,
+  ) {
+    const params = new URLSearchParams();
+    if (status) params.append('status', status);
+    if (limit) params.append('limit', limit);
+    if (offset) params.append('offset', offset);
+    const query = params.toString() ? `?${params.toString()}` : '';
+    return this.gatewayService.getFromNotification(
+      `/notifications/user/${userId}${query}`,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('notifications/user/:userId/unread-count')
+  getUserUnreadCount(@Param('userId') userId: string) {
+    return this.gatewayService.getFromNotification(
+      `/notifications/user/${userId}/unread-count`,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('notifications/:id')
+  getNotification(@Param('id') id: string) {
+    return this.gatewayService.getFromNotification(`/notifications/${id}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('notifications/mark-read')
+  markNotificationsRead(@Body() body: any) {
+    return this.gatewayService.patchNotification(
+      '/notifications/mark-read',
+      body,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('notifications/mark-all-read')
+  markAllNotificationsRead(@Req() req: any) {
+    return this.gatewayService.patchNotification(
+      `/notifications/user/${req.user.sub}/mark-all-read`,
+      {},
+    );
+  }
 }
