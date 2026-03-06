@@ -17,7 +17,7 @@ export class DriverEventsController {
       deliveryAddress,
       contactName,
       contactPhone,
-    } = message.value.payload;
+    } = message.payload;
 
     this.logger.log(`Order confirmed: ${orderId}, looking for available driver`);
 

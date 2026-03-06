@@ -9,25 +9,32 @@ export class NotificationEventsController {
 
   constructor(private readonly notificationService: NotificationService) {}
 
+  /** Unwrap event envelope: events come as { payload: { ... } } */
+  private unwrap(data: any): any {
+    return data?.payload ?? data;
+  }
+
   @EventPattern('order.created')
   async handleOrderCreated(@Payload() data: any) {
-    this.logger.log(`Event order.created — Order ${data.id}`);
+    const p = this.unwrap(data);
+    this.logger.log(`Event order.created — Order ${p.orderId}`);
     await this.notificationService.createNotification({
-      userId: data.customerId,
-      orderId: data.id,
+      userId: p.customerId,
+      orderId: p.orderId,
       type: NotificationType.ORDER_CREATED,
       title: 'Order Created',
-      message: `Your order #${data.id.slice(0, 8)} has been created and is being processed.`,
-      metadata: { orderId: data.id },
+      message: `Your order #${p.orderId.slice(0, 8)} has been created and is being processed.`,
+      metadata: { orderId: p.orderId },
     });
   }
 
   @EventPattern('order.confirmed')
   async handleOrderConfirmed(@Payload() data: any) {
-    this.logger.log(`Event order.confirmed — Order ${data.orderId ?? data.id}`);
-    const orderId = data.orderId ?? data.id;
+    const p = this.unwrap(data);
+    const orderId = p.orderId;
+    this.logger.log(`Event order.confirmed — Order ${orderId}`);
     await this.notificationService.createNotification({
-      userId: data.customerId,
+      userId: p.customerId,
       orderId,
       type: NotificationType.ORDER_CONFIRMED,
       title: 'Order Confirmed',
@@ -38,10 +45,11 @@ export class NotificationEventsController {
 
   @EventPattern('order.processing')
   async handleOrderProcessing(@Payload() data: any) {
-    this.logger.log(`Event order.processing — Order ${data.orderId ?? data.id}`);
-    const orderId = data.orderId ?? data.id;
+    const p = this.unwrap(data);
+    const orderId = p.orderId;
+    this.logger.log(`Event order.processing — Order ${orderId}`);
     await this.notificationService.createNotification({
-      userId: data.customerId,
+      userId: p.customerId,
       orderId,
       type: NotificationType.ORDER_PROCESSING,
       title: 'Order Processing',
@@ -52,10 +60,11 @@ export class NotificationEventsController {
 
   @EventPattern('order.dispatched')
   async handleOrderDispatched(@Payload() data: any) {
-    this.logger.log(`Event order.dispatched — Order ${data.orderId ?? data.id}`);
-    const orderId = data.orderId ?? data.id;
+    const p = this.unwrap(data);
+    const orderId = p.orderId;
+    this.logger.log(`Event order.dispatched — Order ${orderId}`);
     await this.notificationService.createNotification({
-      userId: data.customerId,
+      userId: p.customerId,
       orderId,
       type: NotificationType.ORDER_DISPATCHED,
       title: 'Order Dispatched',
@@ -66,10 +75,11 @@ export class NotificationEventsController {
 
   @EventPattern('order.in_transit')
   async handleOrderInTransit(@Payload() data: any) {
-    this.logger.log(`Event order.in_transit — Order ${data.orderId ?? data.id}`);
-    const orderId = data.orderId ?? data.id;
+    const p = this.unwrap(data);
+    const orderId = p.orderId;
+    this.logger.log(`Event order.in_transit — Order ${orderId}`);
     await this.notificationService.createNotification({
-      userId: data.customerId,
+      userId: p.customerId,
       orderId,
       type: NotificationType.ORDER_IN_TRANSIT,
       title: 'Order In Transit',
@@ -80,10 +90,11 @@ export class NotificationEventsController {
 
   @EventPattern('order.cancelled')
   async handleOrderCancelled(@Payload() data: any) {
-    this.logger.log(`Event order.cancelled — Order ${data.orderId ?? data.id}`);
-    const orderId = data.orderId ?? data.id;
+    const p = this.unwrap(data);
+    const orderId = p.orderId;
+    this.logger.log(`Event order.cancelled — Order ${orderId}`);
     await this.notificationService.createNotification({
-      userId: data.customerId,
+      userId: p.customerId,
       orderId,
       type: NotificationType.ORDER_CANCELLED,
       title: 'Order Cancelled',
@@ -94,64 +105,67 @@ export class NotificationEventsController {
 
   @EventPattern('order.failed')
   async handleOrderFailed(@Payload() data: any) {
-    this.logger.log(`Event order.failed — Order ${data.orderId ?? data.id}`);
-    const orderId = data.orderId ?? data.id;
+    const p = this.unwrap(data);
+    const orderId = p.orderId;
+    this.logger.log(`Event order.failed — Order ${orderId}`);
     await this.notificationService.createNotification({
-      userId: data.customerId,
+      userId: p.customerId,
       orderId,
       type: NotificationType.ORDER_FAILED,
       title: 'Order Failed',
       message: `Your order #${orderId.slice(0, 8)} has failed. Please contact support.`,
-      metadata: { orderId, reason: data.reason },
+      metadata: { orderId, reason: p.reason },
     });
   }
 
   @EventPattern('driver.assigned')
   async handleDriverAssigned(@Payload() data: any) {
-    this.logger.log(`Event driver.assigned — Order ${data.orderId}`);
+    const p = this.unwrap(data);
+    this.logger.log(`Event driver.assigned — Order ${p.orderId}`);
 
     // Notify the customer
-    if (data.customerId) {
+    if (p.customerId) {
       await this.notificationService.createNotification({
-        userId: data.customerId,
-        orderId: data.orderId,
+        userId: p.customerId,
+        orderId: p.orderId,
         type: NotificationType.DRIVER_ASSIGNED,
         title: 'Driver Assigned',
-        message: `A driver has been assigned to your order #${data.orderId?.slice(0, 8)}.`,
-        metadata: { orderId: data.orderId, driverId: data.driverId },
+        message: `A driver has been assigned to your order #${p.orderId?.slice(0, 8)}.`,
+        metadata: { orderId: p.orderId, driverId: p.driverId },
       });
     }
 
     // Notify the driver
-    if (data.driverUserId ?? data.driverId) {
+    if (p.driverUserId ?? p.driverId) {
       await this.notificationService.createNotification({
-        userId: data.driverUserId ?? data.driverId,
-        orderId: data.orderId,
+        userId: p.driverUserId ?? p.driverId,
+        orderId: p.orderId,
         type: NotificationType.DRIVER_ASSIGNED,
         title: 'New Delivery Assignment',
-        message: `You have been assigned a new delivery for order #${data.orderId?.slice(0, 8)}.`,
-        metadata: { orderId: data.orderId, assignmentId: data.assignmentId },
+        message: `You have been assigned a new delivery for order #${p.orderId?.slice(0, 8)}.`,
+        metadata: { orderId: p.orderId, assignmentId: p.assignmentId },
       });
     }
   }
 
   @EventPattern('shipment.stage_updated')
   async handleShipmentStageUpdated(@Payload() data: any) {
+    const p = this.unwrap(data);
     this.logger.log(
-      `Event shipment.stage_updated — Shipment ${data.shipmentId}, Stage ${data.stage}`,
+      `Event shipment.stage_updated — Shipment ${p.shipmentId}, Stage ${p.stage}`,
     );
 
-    if (data.customerId) {
+    if (p.customerId) {
       await this.notificationService.createNotification({
-        userId: data.customerId,
-        orderId: data.orderId,
+        userId: p.customerId,
+        orderId: p.orderId,
         type: NotificationType.SHIPMENT_UPDATE,
         title: 'Shipment Update',
-        message: `Your shipment for order #${data.orderId?.slice(0, 8)} is now: ${data.stage}.`,
+        message: `Your shipment for order #${p.orderId?.slice(0, 8)} is now: ${p.stage}.`,
         metadata: {
-          orderId: data.orderId,
-          shipmentId: data.shipmentId,
-          stage: data.stage,
+          orderId: p.orderId,
+          shipmentId: p.shipmentId,
+          stage: p.stage,
         },
       });
     }
@@ -159,32 +173,34 @@ export class NotificationEventsController {
 
   @EventPattern('delivery.completed')
   async handleDeliveryCompleted(@Payload() data: any) {
-    this.logger.log(`Event delivery.completed — Order ${data.orderId}`);
+    const p = this.unwrap(data);
+    this.logger.log(`Event delivery.completed — Order ${p.orderId}`);
 
-    if (data.customerId) {
+    if (p.customerId) {
       await this.notificationService.createNotification({
-        userId: data.customerId,
-        orderId: data.orderId,
+        userId: p.customerId,
+        orderId: p.orderId,
         type: NotificationType.DELIVERY_COMPLETED,
         title: 'Delivery Completed',
-        message: `Your order #${data.orderId?.slice(0, 8)} has been delivered successfully!`,
-        metadata: { orderId: data.orderId },
+        message: `Your order #${p.orderId?.slice(0, 8)} has been delivered successfully!`,
+        metadata: { orderId: p.orderId },
       });
     }
   }
 
   @EventPattern('delivery.failed')
   async handleDeliveryFailed(@Payload() data: any) {
-    this.logger.log(`Event delivery.failed — Order ${data.orderId}`);
+    const p = this.unwrap(data);
+    this.logger.log(`Event delivery.failed — Order ${p.orderId}`);
 
-    if (data.customerId) {
+    if (p.customerId) {
       await this.notificationService.createNotification({
-        userId: data.customerId,
-        orderId: data.orderId,
+        userId: p.customerId,
+        orderId: p.orderId,
         type: NotificationType.DELIVERY_FAILED,
         title: 'Delivery Failed',
-        message: `Delivery for order #${data.orderId?.slice(0, 8)} has failed. ${data.reason ?? ''}`,
-        metadata: { orderId: data.orderId, reason: data.reason },
+        message: `Delivery for order #${p.orderId?.slice(0, 8)} has failed. ${p.reason ?? ''}`,
+        metadata: { orderId: p.orderId, reason: p.reason },
       });
     }
   }

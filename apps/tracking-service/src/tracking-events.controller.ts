@@ -11,7 +11,7 @@ export class TrackingEventsController {
   // When saga confirms an order, create a shipment for tracking
   @MessagePattern('order.confirmed')
   async handleOrderConfirmed(@Payload() message: any) {
-    const { orderId, pickupAddress, deliveryAddress } = message.value.payload;
+    const { orderId, pickupAddress, deliveryAddress } = message.payload;
     this.logger.log(`Order confirmed, creating shipment for order ${orderId}`);
 
     await this.trackingService.createShipment({
@@ -24,7 +24,7 @@ export class TrackingEventsController {
   // When a driver is assigned to an order via driver-service
   @MessagePattern('driver.assigned')
   async handleDriverAssigned(@Payload() message: any) {
-    const { orderId, driverId } = message.value.payload;
+    const { orderId, driverId } = message.payload;
     this.logger.log(`Driver ${driverId} assigned to order ${orderId}`);
 
     try {
