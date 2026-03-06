@@ -1,22 +1,25 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { OrderController } from './order-service.controller';
-import { OrderService } from './order-service.service';
+import { OrderController } from './orders/order.controller';
+import { OrderService } from './orders/order.service';
 
 describe('OrderController', () => {
   let orderController: OrderController;
 
+  const mockOrderService = {
+    createOrder: jest.fn().mockResolvedValue({ id: '1', status: 'PENDING' }),
+    getOrderById: jest.fn().mockResolvedValue({ id: '1', status: 'PENDING' }),
+  };
+
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
       controllers: [OrderController],
-      providers: [OrderService],
+      providers: [{ provide: OrderService, useValue: mockOrderService }],
     }).compile();
 
     orderController = app.get<OrderController>(OrderController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(orderController.getHello()).toBe('Hello World!');
-    });
+  it('should be defined', () => {
+    expect(orderController).toBeDefined();
   });
 });
