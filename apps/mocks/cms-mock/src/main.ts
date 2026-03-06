@@ -2,7 +2,11 @@ import { NestFactory } from '@nestjs/core';
 import { CmsMockModule } from './cms-mock.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(CmsMockModule);
-  await app.listen(process.env.port ?? 3000);
+  const app = await NestFactory.create(CmsMockModule, {
+    // Disable body parsing so we can read raw XML
+    bodyParser: false,
+  });
+  app.enableCors();
+  await app.listen(4001);
 }
 bootstrap();
