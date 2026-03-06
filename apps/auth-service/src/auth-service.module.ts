@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { AuthController } from './auth-service.controller';
 import { AuthService } from './auth-service.service';
-import { PrismaService } from './prisma.service';
+import { DatabaseService } from './database.service';
 
 @Module({
   imports: [
@@ -12,6 +12,6 @@ import { PrismaService } from './prisma.service';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, PrismaService],
+  providers: [AuthService, DatabaseService],
 })
 export class AuthModule {}

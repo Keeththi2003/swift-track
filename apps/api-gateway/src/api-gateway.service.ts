@@ -3,20 +3,32 @@ import { HttpService } from '@nestjs/axios';
 
 @Injectable()
 export class GatewayService {
+  private readonly AUTH_URL = 'http://auth-service:3002';
+  private readonly ORDER_URL = 'http://order-service:3001';
+
   constructor(private http: HttpService) {}
 
-  async forwardToAuth(path: string, body: any) {
-    return this.http.axiosRef.post(
-      `http://auth-service:3002${path}`,
-      body,
-    );
+  async postToAuth(path: string, body: any) {
+    const res = await this.http.axiosRef.post(`${this.AUTH_URL}${path}`, body);
+    return res.data;
   }
 
-  async forwardToOrder(path: string, body: any, headers: any) {
-    return this.http.axiosRef.post(
-      `http://order-service:3001${path}`,
+  async getFromAuth(path: string) {
+    const res = await this.http.axiosRef.get(`${this.AUTH_URL}${path}`);
+    return res.data;
+  }
+
+  async postToOrder(path: string, body: any, headers: any) {
+    const res = await this.http.axiosRef.post(
+      `${this.ORDER_URL}${path}`,
       body,
-      { headers },
+      { headers: { authorization: headers.authorization } },
     );
+    return res.data;
+  }
+
+  async getFromOrder(path: string) {
+    const res = await this.http.axiosRef.get(`${this.ORDER_URL}${path}`);
+    return res.data;
   }
 }

@@ -1,7 +1,7 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { OrderService } from './order.service';
-import { OrderStatus } from '../generated';
+import { OrderStatus } from './order-status.enum';
 
 @Controller()
 export class OrderEventsController {

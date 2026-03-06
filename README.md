@@ -429,7 +429,7 @@ psql -h localhost -U postgres
 
 ```
 cd apps/<service-name>
-npx prisma migrate dev --name <migation-name>
+-- Prisma is no longer used; use the SQL files under db/init for schema setup
 ```
 
 ---

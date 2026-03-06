@@ -3,7 +3,7 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
 import { OrderController } from './orders/order.controller';
 import { OrderEventsController } from './orders/order.events.controller';
 import { OrderService } from './orders/order.service';
-import { PrismaService } from './prisma.service';
+import { DatabaseService } from './database.service';
 
 @Module({
   imports: [
@@ -21,6 +21,6 @@ import { PrismaService } from './prisma.service';
     ]),
   ],
   controllers: [OrderController, OrderEventsController],
-  providers: [OrderService, PrismaService],
+  providers: [OrderService, DatabaseService],
 })
 export class OrderServiceModule {}
