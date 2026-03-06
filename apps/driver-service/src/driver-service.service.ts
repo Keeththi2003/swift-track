@@ -259,6 +259,42 @@ export class DriverService {
     return result.rows[0];
   }
 
+  // ─── GET ASSIGNMENT BY ORDER ID ───
+
+  async getAssignmentByOrderId(orderId: string) {
+    const result = await this.db.query(
+      `SELECT * FROM driver."assignments" WHERE "orderId" = $1 ORDER BY "assignedAt" DESC LIMIT 1`,
+      [orderId],
+    );
+
+    return result.rows[0] || null;
+  }
+
+  // ─── RELEASE DRIVER (set back to AVAILABLE) ───
+
+  async releaseDriver(orderId: string, status: AssignmentStatus) {
+    const assignment = await this.getAssignmentByOrderId(orderId);
+    if (!assignment) {
+      this.logger.warn(`No assignment found for order ${orderId}, skipping driver release`);
+      return;
+    }
+
+    // Update assignment status
+    const updates: string[] = [`"status" = $2`, `"completedAt" = NOW()`];
+    await this.db.query(
+      `UPDATE driver."assignments" SET ${updates.join(', ')} WHERE "id" = $1`,
+      [assignment.id, status],
+    );
+
+    // Set driver back to AVAILABLE
+    await this.db.query(
+      `UPDATE driver."drivers" SET "status" = $2, "updatedAt" = NOW() WHERE "id" = $1`,
+      [assignment.driverId, DriverStatus.AVAILABLE],
+    );
+
+    this.logger.log(`Driver ${assignment.driverId} released (${status}) for order ${orderId}`);
+  }
+
   // ─── UPDATE ASSIGNMENT STATUS ───
 
   async updateAssignmentStatus(

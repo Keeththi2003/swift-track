@@ -29,6 +29,7 @@ CREATE TABLE tracking."shipments" (
     "failureReason" TEXT,
     "proofUrl" TEXT,
     "routeOrder" INTEGER,
+    "metadata" JSONB,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 

@@ -20,6 +20,9 @@ import {
   AlertTriangle,
   Camera,
   ChevronRight,
+  Route,
+  Warehouse,
+  ShieldCheck,
 } from "lucide-react";
 
 const stages = [
@@ -340,6 +343,91 @@ export default function DeliveryDetailsPage() {
             />
           </CardContent>
         </Card>
+      )}
+
+      {/* Saga Processing Results */}
+      {delivery.metadata && (
+        <div className="space-y-4">
+          <h2 className="text-sm font-semibold text-slate-300 uppercase tracking-wider">
+            Processing Details
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {delivery.metadata.client && (
+              <Card className="bg-slate-900/60 border-slate-800/60">
+                <CardContent className="p-5 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <h3 className="text-sm font-semibold text-slate-300">Client Validation</h3>
+                  </div>
+                  <div className="space-y-1.5 text-xs">
+                    {delivery.metadata.client.name && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Client</span>
+                        <span className="text-white">{delivery.metadata.client.name}</span>
+                      </div>
+                    )}
+                    {delivery.metadata.client.tier && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Tier</span>
+                        <span className="text-emerald-400 font-medium">{delivery.metadata.client.tier}</span>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {delivery.metadata.route && (
+              <Card className="bg-slate-900/60 border-slate-800/60">
+                <CardContent className="p-5 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Route className="w-4 h-4 text-blue-400" />
+                    <h3 className="text-sm font-semibold text-slate-300">Route Optimization</h3>
+                  </div>
+                  <div className="space-y-1.5 text-xs">
+                    {delivery.metadata.route.distance && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Distance</span>
+                        <span className="text-white">{delivery.metadata.route.distance}</span>
+                      </div>
+                    )}
+                    {delivery.metadata.route.estimatedTime && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Est. Time</span>
+                        <span className="text-white">{delivery.metadata.route.estimatedTime}</span>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {delivery.metadata.warehouse && (
+              <Card className="bg-slate-900/60 border-slate-800/60">
+                <CardContent className="p-5 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Warehouse className="w-4 h-4 text-amber-400" />
+                    <h3 className="text-sm font-semibold text-slate-300">Warehouse</h3>
+                  </div>
+                  <div className="space-y-1.5 text-xs">
+                    {delivery.metadata.warehouse.packageId && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Package ID</span>
+                        <span className="text-white font-mono">{String(delivery.metadata.warehouse.packageId).slice(0, 8)}</span>
+                      </div>
+                    )}
+                    {delivery.metadata.warehouse.status && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Status</span>
+                        <span className="text-amber-400 font-medium">{delivery.metadata.warehouse.status}</span>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

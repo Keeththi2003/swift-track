@@ -11,13 +11,14 @@ export class TrackingEventsController {
   // When saga confirms an order, create a shipment for tracking
   @MessagePattern('order.confirmed')
   async handleOrderConfirmed(@Payload() message: any) {
-    const { orderId, pickupAddress, deliveryAddress } = message.payload;
+    const { orderId, pickupAddress, deliveryAddress, client, route, warehouse } = message.payload;
     this.logger.log(`Order confirmed, creating shipment for order ${orderId}`);
 
     await this.trackingService.createShipment({
       orderId,
       pickupAddress,
       deliveryAddress,
+      metadata: { client, route, warehouse },
     });
   }
 

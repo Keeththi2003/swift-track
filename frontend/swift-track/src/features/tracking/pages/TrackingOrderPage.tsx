@@ -12,6 +12,9 @@ import {
   User,
   Phone,
   AlertTriangle,
+  Route,
+  Warehouse,
+  ShieldCheck,
 } from "lucide-react";
 
 const stages = [
@@ -200,6 +203,106 @@ export default function TrackOrderPage() {
             />
           </CardContent>
         </Card>
+      )}
+
+      {/* Saga Processing Results */}
+      {shipment.metadata && (
+        <div className="space-y-4">
+          <h2 className="text-sm font-semibold text-slate-300 uppercase tracking-wider">
+            Processing Details
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Client Validation (CMS) */}
+            {shipment.metadata.client && (
+              <Card className="bg-slate-900/60 border-slate-800/60">
+                <CardContent className="p-5 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <h3 className="text-sm font-semibold text-slate-300">Client Validation</h3>
+                  </div>
+                  <div className="space-y-1.5 text-xs">
+                    {shipment.metadata.client.name && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Client</span>
+                        <span className="text-white">{shipment.metadata.client.name}</span>
+                      </div>
+                    )}
+                    {shipment.metadata.client.tier && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Tier</span>
+                        <span className="text-emerald-400 font-medium">{shipment.metadata.client.tier}</span>
+                      </div>
+                    )}
+                    {shipment.metadata.client.creditLimit != null && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Credit Limit</span>
+                        <span className="text-white">${shipment.metadata.client.creditLimit}</span>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Route Optimization (ROS) */}
+            {shipment.metadata.route && (
+              <Card className="bg-slate-900/60 border-slate-800/60">
+                <CardContent className="p-5 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Route className="w-4 h-4 text-blue-400" />
+                    <h3 className="text-sm font-semibold text-slate-300">Route Optimization</h3>
+                  </div>
+                  <div className="space-y-1.5 text-xs">
+                    {shipment.metadata.route.distance && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Distance</span>
+                        <span className="text-white">{shipment.metadata.route.distance}</span>
+                      </div>
+                    )}
+                    {shipment.metadata.route.estimatedTime && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Est. Time</span>
+                        <span className="text-white">{shipment.metadata.route.estimatedTime}</span>
+                      </div>
+                    )}
+                    {shipment.metadata.route.optimizedPath && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Path</span>
+                        <span className="text-white truncate ml-2">{shipment.metadata.route.optimizedPath}</span>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Warehouse Processing (WMS) */}
+            {shipment.metadata.warehouse && (
+              <Card className="bg-slate-900/60 border-slate-800/60">
+                <CardContent className="p-5 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Warehouse className="w-4 h-4 text-amber-400" />
+                    <h3 className="text-sm font-semibold text-slate-300">Warehouse Processing</h3>
+                  </div>
+                  <div className="space-y-1.5 text-xs">
+                    {shipment.metadata.warehouse.packageId && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Package ID</span>
+                        <span className="text-white font-mono">{String(shipment.metadata.warehouse.packageId).slice(0, 8)}</span>
+                      </div>
+                    )}
+                    {shipment.metadata.warehouse.status && (
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">Status</span>
+                        <span className="text-amber-400 font-medium">{shipment.metadata.warehouse.status}</span>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

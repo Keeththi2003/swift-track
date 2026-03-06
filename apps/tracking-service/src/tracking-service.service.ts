@@ -34,8 +34,8 @@ export class TrackingService {
 
     const result = await this.db.query(
       `INSERT INTO tracking."shipments"
-       ("id", "orderId", "currentStage", "pickupAddress", "deliveryAddress", "estimatedDelivery", "updatedAt")
-       VALUES ($1, $2, $3, $4, $5, $6, NOW())
+       ("id", "orderId", "currentStage", "pickupAddress", "deliveryAddress", "estimatedDelivery", "metadata", "updatedAt")
+       VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
        RETURNING *`,
       [
         id,
@@ -44,6 +44,7 @@ export class TrackingService {
         dto.pickupAddress,
         dto.deliveryAddress,
         dto.estimatedDelivery ? new Date(dto.estimatedDelivery) : null,
+        dto.metadata ? JSON.stringify(dto.metadata) : null,
       ],
     );
 
