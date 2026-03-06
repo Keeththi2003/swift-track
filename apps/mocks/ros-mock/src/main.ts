@@ -3,6 +3,7 @@ import { RosMockModule } from './ros-mock.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(RosMockModule);
-  await app.listen(process.env.port ?? 3000);
+  app.enableCors();
+  await app.listen(4002);
 }
 bootstrap();
