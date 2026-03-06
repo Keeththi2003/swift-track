@@ -3,20 +3,29 @@ import { SagaOrchestratorController } from './saga-orchestrator.controller';
 import { SagaOrchestratorService } from './saga-orchestrator.service';
 
 describe('SagaOrchestratorController', () => {
-  let sagaOrchestratorController: SagaOrchestratorController;
+  let controller: SagaOrchestratorController;
 
   beforeEach(async () => {
     const app: TestingModule = await Test.createTestingModule({
       controllers: [SagaOrchestratorController],
-      providers: [SagaOrchestratorService],
+      providers: [
+        SagaOrchestratorService,
+        { provide: 'KAFKA_SERVICE', useValue: { connect: jest.fn(), emit: jest.fn() } },
+      ],
     }).compile();
 
-    sagaOrchestratorController = app.get<SagaOrchestratorController>(SagaOrchestratorController);
+    controller = app.get<SagaOrchestratorController>(SagaOrchestratorController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(sagaOrchestratorController.getHello()).toBe('Hello World!');
-    });
+  it('should be defined', () => {
+    expect(controller).toBeDefined();
+  });
+
+  it('should return health', () => {
+    expect(controller.health()).toEqual({ status: 'ok', service: 'saga-orchestrator' });
+  });
+
+  it('should return empty active sagas', () => {
+    expect(controller.getActiveSagas()).toEqual([]);
   });
 });
