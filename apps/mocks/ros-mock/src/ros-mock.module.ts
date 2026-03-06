@@ -3,7 +3,6 @@ import { RosMockController } from './ros-mock.controller';
 import { RosMockService } from './ros-mock.service';
 
 @Module({
-  imports: [],
   controllers: [RosMockController],
   providers: [RosMockService],
 })
