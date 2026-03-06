@@ -1,0 +1,53 @@
+import { Controller, Logger } from '@nestjs/common';
+import { MessagePattern, Payload } from '@nestjs/microservices';
+import { DriverService } from './driver-service.service';
+
+@Controller()
+export class DriverEventsController {
+  private readonly logger = new Logger(DriverEventsController.name);
+
+  constructor(private readonly driverService: DriverService) {}
+
+  // When saga orchestrator confirms order, auto-assign an available driver
+  @MessagePattern('order.confirmed')
+  async handleOrderConfirmed(@Payload() message: any) {
+    const {
+      orderId,
+      pickupAddress,
+      deliveryAddress,
+      contactName,
+      contactPhone,
+    } = message.value.payload;
+
+    this.logger.log(`Order confirmed: ${orderId}, looking for available driver`);
+
+    try {
+      const availableDrivers = await this.driverService.getAvailableDrivers();
+
+      if (availableDrivers.length === 0) {
+        this.logger.warn(`No available drivers for order ${orderId}`);
+        return;
+      }
+
+      // Assign first available driver (simple round-robin)
+      const driver = availableDrivers[0];
+
+      await this.driverService.assignDriver({
+        orderId,
+        driverId: driver.id,
+        pickupAddress,
+        deliveryAddress,
+        contactName,
+        contactPhone,
+      });
+
+      this.logger.log(
+        `Auto-assigned driver ${driver.id} to order ${orderId}`,
+      );
+    } catch (error) {
+      this.logger.error(
+        `Failed to auto-assign driver for order ${orderId}: ${error.message}`,
+      );
+    }
+  }
+}
