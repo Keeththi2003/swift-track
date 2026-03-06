@@ -140,9 +140,12 @@ export class GatewayController {
 
   @UseGuards(JwtAuthGuard)
   @Get('tracking/shipments/my-deliveries')
-  getMyDeliveries(@Req() req: any) {
+  async getMyDeliveries(@Req() req: any) {
+    const driver = await this.gatewayService.getFromDriver(
+      `/drivers/user/${req.user.sub}`,
+    );
     return this.gatewayService.getFromTracking(
-      `/tracking/shipments/driver/${req.user.sub}`,
+      `/tracking/shipments/driver/${driver.id}`,
     );
   }
 

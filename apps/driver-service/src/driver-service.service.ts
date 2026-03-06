@@ -203,8 +203,10 @@ export class DriverService {
         assignmentId: id,
         orderId: dto.orderId,
         driverId: dto.driverId,
+        driverUserId: driver.userId,
         driverName: driver.fullName,
         vehicleNumber: driver.vehicleNumber,
+        customerId: dto.customerId,
       },
     });
 

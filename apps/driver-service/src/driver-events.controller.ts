@@ -13,6 +13,7 @@ export class DriverEventsController {
   async handleOrderConfirmed(@Payload() message: any) {
     const {
       orderId,
+      customerId,
       pickupAddress,
       deliveryAddress,
       contactName,
@@ -35,6 +36,7 @@ export class DriverEventsController {
       await this.driverService.assignDriver({
         orderId,
         driverId: driver.id,
+        customerId,
         pickupAddress,
         deliveryAddress,
         contactName,
