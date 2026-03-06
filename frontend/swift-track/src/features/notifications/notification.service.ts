@@ -11,7 +11,7 @@ export const fetchUnreadCount = async () => {
 };
 
 export const markAsRead = async (ids: string[]) => {
-  await api.patch("/notifications/mark-read", { ids });
+  await api.patch("/notifications/mark-read", { notificationIds: ids });
 };
 
 export const markAllAsRead = async () => {
