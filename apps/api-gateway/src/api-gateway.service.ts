@@ -5,6 +5,7 @@ import { HttpService } from '@nestjs/axios';
 export class GatewayService {
   private readonly AUTH_URL = 'http://auth-service:3002';
   private readonly ORDER_URL = 'http://order-service:3001';
+  private readonly TRACKING_URL = 'http://tracking-service:3003';
 
   constructor(private http: HttpService) {}
 
@@ -35,6 +36,29 @@ export class GatewayService {
   async patchOrder(path: string, body: any) {
     const res = await this.http.axiosRef.patch(
       `${this.ORDER_URL}${path}`,
+      body,
+    );
+    return res.data;
+  }
+
+  // ─── TRACKING SERVICE ───
+
+  async getFromTracking(path: string) {
+    const res = await this.http.axiosRef.get(`${this.TRACKING_URL}${path}`);
+    return res.data;
+  }
+
+  async postToTracking(path: string, body: any) {
+    const res = await this.http.axiosRef.post(
+      `${this.TRACKING_URL}${path}`,
+      body,
+    );
+    return res.data;
+  }
+
+  async patchTracking(path: string, body: any) {
+    const res = await this.http.axiosRef.patch(
+      `${this.TRACKING_URL}${path}`,
       body,
     );
     return res.data;
