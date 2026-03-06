@@ -15,7 +15,7 @@ export class DatabaseService implements OnModuleDestroy {
     this.pool = new Pool({ connectionString });
   }
 
-  query<T = any>(text: string, params?: any[]): Promise<QueryResult<T>> {
+  query<T extends QueryResultRow = any>(text: string, params?: any[]): Promise<QueryResult<T>> {
     return this.pool.query<T>(text, params);
   }
 
