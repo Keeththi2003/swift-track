@@ -204,4 +204,101 @@ export class GatewayController {
       body,
     );
   }
+
+  // ─── DRIVER ROUTES ───
+
+  @UseGuards(JwtAuthGuard)
+  @Post('drivers/register')
+  registerDriver(@Body() body: any) {
+    return this.gatewayService.postToDriver('/drivers/register', body);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('drivers')
+  getAllDrivers(@Query('status') status?: string) {
+    const query = status ? `?status=${status}` : '';
+    return this.gatewayService.getFromDriver(`/drivers${query}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('drivers/available')
+  getAvailableDrivers() {
+    return this.gatewayService.getFromDriver('/drivers/available');
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('drivers/me')
+  getMyDriverProfile(@Req() req: any) {
+    return this.gatewayService.getFromDriver(`/drivers/user/${req.user.sub}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('drivers/user/:userId')
+  getDriverByUserId(@Param('userId') userId: string) {
+    return this.gatewayService.getFromDriver(`/drivers/user/${userId}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('drivers/:id')
+  getDriverById(@Param('id') id: string) {
+    return this.gatewayService.getFromDriver(`/drivers/${id}`);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('drivers/:id/status')
+  updateDriverStatus(@Param('id') id: string, @Body() body: any) {
+    return this.gatewayService.patchDriver(`/drivers/${id}/status`, body);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('drivers/:id/location')
+  updateDriverLocation(@Param('id') id: string, @Body() body: any) {
+    return this.gatewayService.patchDriver(`/drivers/${id}/location`, body);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post('drivers/assignments')
+  assignDriverToOrder(@Body() body: any) {
+    return this.gatewayService.postToDriver('/drivers/assignments', body);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('drivers/:id/assignments')
+  getDriverAssignments(
+    @Param('id') id: string,
+    @Query('status') status?: string,
+  ) {
+    const query = status ? `?status=${status}` : '';
+    return this.gatewayService.getFromDriver(
+      `/drivers/${id}/assignments${query}`,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('drivers/:id/assignments/active')
+  getActiveAssignments(@Param('id') id: string) {
+    return this.gatewayService.getFromDriver(
+      `/drivers/${id}/assignments/active`,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('drivers/assignments/:assignmentId')
+  getAssignment(@Param('assignmentId') assignmentId: string) {
+    return this.gatewayService.getFromDriver(
+      `/drivers/assignments/${assignmentId}`,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch('drivers/assignments/:assignmentId/status')
+  updateAssignmentStatus(
+    @Param('assignmentId') assignmentId: string,
+    @Body() body: any,
+  ) {
+    return this.gatewayService.patchDriver(
+      `/drivers/assignments/${assignmentId}/status`,
+      body,
+    );
+  }
 }
