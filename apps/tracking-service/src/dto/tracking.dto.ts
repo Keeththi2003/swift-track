@@ -3,6 +3,7 @@ export class CreateShipmentDto {
   pickupAddress: string;
   deliveryAddress: string;
   estimatedDelivery?: string;
+  metadata?: any;
 }
 
 export class UpdateLocationDto {

@@ -42,8 +42,8 @@ export default function LoginPage() {
         password: form.password,
       });
 
-      const { token, user } = response.data;
-      login(token, user);
+      const { accessToken, user } = response.data;
+      login(accessToken, user);
       navigate("/");
     } catch (err: any) {
       const message =

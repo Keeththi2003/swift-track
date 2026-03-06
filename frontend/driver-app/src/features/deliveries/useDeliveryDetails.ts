@@ -1,26 +1,29 @@
 import { useEffect, useState } from "react";
-import {
-  fetchDeliveryDetails,
-} from "./delivery.service";
+import { fetchShipmentById } from "./delivery.service";
 
 export const useDeliveryDetails = (id: string) => {
   const [delivery, setDelivery] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const load = async () => {
     try {
-      const data = await fetchDeliveryDetails(id);
+      const data = await fetchShipmentById(id);
       setDelivery(data);
-    } catch (error) {
-      console.error("Delivery fetch error", error);
+    } catch (err: any) {
+      const msg =
+        err?.response?.status === 404
+          ? "Shipment not found."
+          : "Failed to load delivery details.";
+      setError(msg);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    load();
+    if (id) load();
   }, [id]);
 
-  return { delivery, setDelivery, loading };
+  return { delivery, setDelivery, loading, error };
 };

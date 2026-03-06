@@ -108,7 +108,16 @@ export class SagaOrchestratorService {
     }
 
     saga.state = SagaState.ROUTE_OPTIMISED;
-    saga.routeData = data.route;
+    // Flatten route data for easier frontend consumption
+    const r = data.route || {};
+    saga.routeData = {
+      routeId: r.routeId,
+      distance: r.optimisedRoute?.distance ? `${r.optimisedRoute.distance} km` : r.distance,
+      estimatedTime: r.optimisedRoute?.duration ? `${r.optimisedRoute.duration} min` : r.estimatedTime,
+      steps: r.optimisedRoute?.steps || r.steps,
+      optimizedPath: r.optimisedRoute?.steps?.map((s: any) => s.instruction).join(' → '),
+      optimisedAt: r.optimisedAt,
+    };
     this.logger.log(`Saga [${saga.orderId}]: Route optimised`);
 
     // Step 3: Process in warehouse via WMS

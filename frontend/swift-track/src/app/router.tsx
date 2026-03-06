@@ -6,8 +6,8 @@ import AppLayout from "@/components/layout/AooLayout";
 import Dashboard from "@/features/dashboard/Dashboard";
 import OrdersPage from "@/features/orders/pages/OrdersPage";
 import CreateOrderPage from "@/features/orders/pages/CreateOrderPage";
-import TrackOrderPage from "@/features/tracking/pages/TrackingOrderPage"; import NotificationsPage from "@/features/notifications/pages/NotificationPage";
-``
+import TrackOrderPage from "@/features/tracking/pages/TrackingOrderPage";
+import NotificationsPage from "@/features/notifications/pages/NotificationPage";
 
 export const router = createBrowserRouter([
   { path: "/login", element: <LoginPage /> },

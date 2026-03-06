@@ -20,6 +20,7 @@ export class UpdateDriverLocationDto {
 export class AssignDriverDto {
   orderId: string;
   driverId: string;
+  customerId?: string;
   pickupAddress?: string;
   deliveryAddress?: string;
   contactName?: string;

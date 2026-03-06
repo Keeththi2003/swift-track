@@ -1,6 +1,7 @@
 import { Controller, Logger } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { DriverService } from './driver-service.service';
+import { AssignmentStatus } from './driver.enums';
 
 @Controller()
 export class DriverEventsController {
@@ -13,11 +14,12 @@ export class DriverEventsController {
   async handleOrderConfirmed(@Payload() message: any) {
     const {
       orderId,
+      customerId,
       pickupAddress,
       deliveryAddress,
       contactName,
       contactPhone,
-    } = message.value.payload;
+    } = message.payload;
 
     this.logger.log(`Order confirmed: ${orderId}, looking for available driver`);
 
@@ -35,6 +37,7 @@ export class DriverEventsController {
       await this.driverService.assignDriver({
         orderId,
         driverId: driver.id,
+        customerId,
         pickupAddress,
         deliveryAddress,
         contactName,
@@ -47,6 +50,36 @@ export class DriverEventsController {
     } catch (error) {
       this.logger.error(
         `Failed to auto-assign driver for order ${orderId}: ${error.message}`,
+      );
+    }
+  }
+
+  // When a delivery is completed, release the driver (set back to AVAILABLE)
+  @MessagePattern('delivery.completed')
+  async handleDeliveryCompleted(@Payload() message: any) {
+    const { orderId, driverId } = message.payload;
+    this.logger.log(`Delivery completed for order ${orderId}, releasing driver ${driverId}`);
+
+    try {
+      await this.driverService.releaseDriver(orderId, AssignmentStatus.COMPLETED);
+    } catch (error) {
+      this.logger.error(
+        `Failed to release driver for completed order ${orderId}: ${error.message}`,
+      );
+    }
+  }
+
+  // When a delivery fails, release the driver (set back to AVAILABLE)
+  @MessagePattern('delivery.failed')
+  async handleDeliveryFailed(@Payload() message: any) {
+    const { orderId, driverId } = message.payload;
+    this.logger.log(`Delivery failed for order ${orderId}, releasing driver ${driverId}`);
+
+    try {
+      await this.driverService.releaseDriver(orderId, AssignmentStatus.FAILED);
+    } catch (error) {
+      this.logger.error(
+        `Failed to release driver for failed order ${orderId}: ${error.message}`,
       );
     }
   }

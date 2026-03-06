@@ -140,18 +140,40 @@ export class GatewayController {
 
   @UseGuards(JwtAuthGuard)
   @Get('tracking/shipments/my-deliveries')
-  getMyDeliveries(@Req() req: any) {
+  async getMyDeliveries(@Req() req: any) {
+    const driver = await this.gatewayService.getFromDriver(
+      `/drivers/user/${req.user.sub}`,
+    );
     return this.gatewayService.getFromTracking(
-      `/tracking/shipments/driver/${req.user.sub}`,
+      `/tracking/shipments/driver/${driver.id}`,
     );
   }
 
   @UseGuards(JwtAuthGuard)
   @Get('tracking/shipments/order/:orderId')
-  getShipmentByOrderId(@Param('orderId') orderId: string) {
-    return this.gatewayService.getFromTracking(
+  async getShipmentByOrderId(@Param('orderId') orderId: string) {
+    const shipment = await this.gatewayService.getFromTracking(
       `/tracking/shipments/order/${orderId}`,
     );
+
+    // Enrich with driver details if a driver is assigned
+    if (shipment && shipment.driverId) {
+      try {
+        const driver = await this.gatewayService.getFromDriver(
+          `/drivers/${shipment.driverId}`,
+        );
+        shipment.driver = {
+          id: driver.id,
+          name: driver.name,
+          vehicleNumber: driver.vehicleNumber,
+          phone: driver.phone,
+        };
+      } catch {
+        // Driver lookup failed — continue without driver info
+      }
+    }
+
+    return shipment;
   }
 
   @UseGuards(JwtAuthGuard)
