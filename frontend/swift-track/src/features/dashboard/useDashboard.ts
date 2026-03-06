@@ -3,9 +3,13 @@ import { api } from "@/lib/api";
 
 interface Stats {
   totalOrders: number;
+  pending: number;
+  confirmed: number;
+  processing: number;
   inTransit: number;
   delivered: number;
   failed: number;
+  cancelled: number;
 }
 
 export const useDashboard = () => {
@@ -16,11 +20,22 @@ export const useDashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const statsRes = await api.get("/dashboard/stats");
-        const ordersRes = await api.get("/orders?limit=5");
+        const res = await api.get("/orders/my-orders");
+        const orders = Array.isArray(res.data) ? res.data : [];
 
-        setStats(statsRes.data);
-        setRecentOrders(ordersRes.data);
+        const computed: Stats = {
+          totalOrders: orders.length,
+          pending: orders.filter((o: any) => o.status === "PENDING").length,
+          confirmed: orders.filter((o: any) => o.status === "CONFIRMED").length,
+          processing: orders.filter((o: any) => o.status === "PROCESSING").length,
+          inTransit: orders.filter((o: any) => o.status === "IN_TRANSIT").length,
+          delivered: orders.filter((o: any) => o.status === "DELIVERED").length,
+          failed: orders.filter((o: any) => o.status === "FAILED").length,
+          cancelled: orders.filter((o: any) => o.status === "CANCELLED").length,
+        };
+
+        setStats(computed);
+        setRecentOrders(orders.slice(0, 5));
       } catch (error) {
         console.error("Dashboard fetch error", error);
       } finally {
